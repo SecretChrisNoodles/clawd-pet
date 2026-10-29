@@ -97,6 +97,42 @@
         fin: '#EAF0FA', finShade: '#B8CDEB',
       },
     },
+    // Steins;Gate: Kurisu da clases de ciencia y Mayuri hace "Tuturu~"
+    kurisu: {
+      w: 18, h: 19, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Kurisu',
+      food: 'drpepper', tails: 'straight', solo: 'lecture',
+      look: {
+        hair: '#A0412D', hairDark: '#7A2E20', eye: '#5A6FC0', skin: '#FFE3D3', shirt: '#F4F4F4',
+        tie: '#C8323C', sleeve: '#D9C7A3', shoulder: '#F4F4F4', cuff: '#2B2B33', coat: '#D9C7A3',
+        skirt: '#2B2B33', trim: '#2B2B33', belt: '#1E1E1E', leg: '#3A3540', boot: '#4A3A30',
+      },
+    },
+    mayuri: {
+      w: 18, h: 21, crown: 2, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Mayuri',
+      food: 'karaage', tails: 'bob', solo: 'tuturu',
+      look: {
+        hair: '#2B2B3A', hairDark: '#1A1A24', eye: '#5AA9E6', skin: '#FFE3D3', shirt: '#9CCBEB',
+        tie: '#F4F4F4', sleeve: '#9CCBEB', skirt: '#9CCBEB', trim: '#F4F4F4', boot: '#7A4E36',
+        sunHat: '#7FB8E6', sunHatBand: '#F4F4F4',
+      },
+    },
+    // School Days: Kotonoha es tímida y Sekai es la de "Nice boat."
+    kotonoha: {
+      w: 18, h: 19, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Kotonoha',
+      food: 'bento', tails: 'straight', solo: 'shy',
+      look: {
+        hair: '#1E1E2A', hairDark: '#121218', eye: '#8A5A9C', skin: '#FFE3D3', shirt: '#F4F0E6',
+        tie: '#C8323C', sleeve: '#F4F0E6', skirt: '#2A2C3E', trim: '#2A2C3E', leg: '#26222E', boot: '#3A2A22',
+      },
+    },
+    sekai: {
+      w: 18, h: 19, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Sekai',
+      food: 'sandwich', tails: 'bob', ahoge: true, solo: 'niceboat',
+      look: {
+        hair: '#5A3A2A', hairDark: '#3E2619', eye: '#7A4E36', skin: '#FFE3D3', shirt: '#F4F0E6',
+        tie: '#C8323C', sleeve: '#F4F0E6', skirt: '#2A2C3E', trim: '#F4F4F4', boot: '#3A2A22',
+      },
+    },
   };
 
   const PHRASES = {
@@ -209,6 +245,57 @@
       hug: ['¡Abrazo mojado! 💧'],
       watergun: ['¡Pistola Agua! 💦', '¡Mudkiiiip! 💦'],
     },
+    kurisu: {
+      idle: [
+        'Makise Kurisu, neurocientífica 🧠', '¡No me llames Christina!', '¡Y no hay "-tina"!',
+        'El tiempo no es lineal...', '¿Un Dr Pepper? 🥤', 'Hipótesis: necesito café',
+        'No soy tsundere. ¡Para nada!', 'El Laboratorio de Gadgets del Futuro...',
+      ],
+      hungry: ['¿Queda Dr Pepper? 🥤', 'Mi cerebro necesita glucosa'],
+      yum: ['Dr Pepper, la bebida intelectual 🥤', '¡Ahh! Mucho mejor'],
+      hello: ['Makise Kurisu, mucho gusto', 'Hola. ¡Y no me digas Christina!'],
+      pet: ['¡¿Q-qué haces?! 😳', '...no me desagrada', '¡Hentai! 😤'],
+      hug: ['¡N-no es que me guste! 😳'],
+      lecture: ['Presta atención, esto es ciencia 🧠', 'Según la teoría de cuerdas...', 'Hablemos de líneas de mundo'],
+      lectureEnd: ['¿Entendiste? ...claro que no 😤', 'Fin de la clase', 'Q.E.D. ✨'],
+    },
+    mayuri: {
+      idle: [
+        'Tuturu~ ♪', 'Mayushii está aquí~', '¿Has visto a Upa? 💚', 'Okarin dice cosas raras...',
+        'Estoy cosiendo un cosplay ✂️', '¡Karaage de Jucy\'s! 🍗', 'Las estrellas son bonitas~ ⭐',
+      ],
+      hungry: ['Mayushii tiene hambre~ 🍗', '¿Hay karaage?'],
+      yum: ['¡Karaage! 🍗 Tuturu~', '¡Delicioso~!'],
+      hello: ['Tuturu~ ♪ ¡Soy Mayushii!', '¡Tuturu~!'],
+      pet: ['Ehehe~ 💕', 'Tuturu~ ♥'],
+      hug: ['¡Abrazo de Mayushii! 💙'],
+      tuturu: ['Tuturu~ ♪', '¡Tuturu~! Mayushii está aquí', '¡Mira, es Upa! 💚'],
+    },
+    kotonoha: {
+      idle: [
+        'Katsura Kotonoha... mucho gusto', 'Hoy hice un bento 🍱', 'Me gusta leer en la azotea 📖',
+        '¿Ha visto a Makoto-kun?', 'Soy de la clase 3-4', 'E-este... ¿me hablabas a mí? 😳',
+      ],
+      hungry: ['¿Comemos juntos? 🍱', 'Traje bento para dos...'],
+      yum: ['Me quedó rico el bento 🍱', '¡Itadakimasu!'],
+      hello: ['K-Katsura Kotonoha, mucho gusto 🙇‍♀️', 'Hola... 😳'],
+      pet: ['¡A-ah! 😳', '...gracias 💕', 'M-me da vergüenza...'],
+      hug: ['¡E-esto es muy repentino! 😳'],
+      shy: ['M-Makoto-kun... 😳', 'Q-quería decirte algo...', 'Yo... este... 💕'],
+      shyEnd: ['¡N-no es nada! 🙈', '...olvídalo 😳', '*se esconde detrás del libro* 📖'],
+    },
+    sekai: {
+      idle: [
+        'Saionji Sekai, ¡hola! 👋', '¡Te ayudo con tu crush! 💌', 'Hoy tengo turno en Radish ☕',
+        '¿Viste a Makoto?', '¿Un sándwich? 🥪', 'Nice boat. ⛵',
+      ],
+      hungry: ['¿Hay sándwiches? 🥪', '¡Me muero de hambre!'],
+      yum: ['¡Sándwich perfecto! 🥪', '¡Gracias por la comida!'],
+      hello: ['¡Saionji Sekai, presente! 👋', '¡Hola, hola!'],
+      pet: ['¡Jeje, cosquillas! 💕', '¡Oye! 😆'],
+      hug: ['¡Abrazooo! 💕'],
+      niceboat: ['¡Miren, un barco! ⛵', 'Nice boat.', '¿Y ese barco? ⛵'],
+    },
   };
 
   // Diálogos: [especie que habla, texto]. En "same" se usa el índice del participante.
@@ -316,6 +403,93 @@
     'miku+mudkip': [
       [['miku', '¡Qué lindo! ¿Cantas?'], ['mudkip', 'Mud mud~ ♪'], ['miku', '¡Dueto acuático! 💙']],
     ],
+    'kurisu+mayuri': [
+      [['mayuri', '¡Tuturu~ Kurisu-chan!'], ['kurisu', 'Hola, Mayuri ☺️'], ['mayuri', '¿Quieres karaage? 🍗']],
+      [['kurisu', '¿Has visto a Okabe?'], ['mayuri', 'Dijo algo de "El Psy Kongroo"'], ['kurisu', '...ese idiota 😤']],
+      [['mayuri', 'Kurisu-chan, ¿te hago un cosplay?'], ['kurisu', '¡¿Q-qué?! ¡No!'], ['mayuri', 'Ehehe~ ya lo empecé ✂️']],
+    ],
+    'clawd+kurisu': [
+      [['clawd', '¡Hola, Christina!'], ['kurisu', '¡¿Tú también?! 😤'], ['clawd', "You're absolutely right!"]],
+      [['kurisu', '¿Eres una IA? Interesante...'], ['clawd', '¿Me vas a estudiar?'], ['kurisu', 'Solo un poquito 🧠']],
+    ],
+    'clawd+mayuri': [
+      [['mayuri', '¡Tuturu~! ¿Eres un cangrejo?'], ['clawd', '¡Sí! 🦀'], ['mayuri', '¡Te haré un cosplay! ✂️']],
+      [['clawd', '¿Qué es eso verde?'], ['mayuri', '¡Es Upa! 💚'], ['clawd', '...¿se come?']],
+    ],
+    'kurisu+tachyon': [
+      [['tachyon', 'Una neurocientífica... ¡fascinante! 🧪'], ['kurisu', '¿Qué hay en ese frasco?'], ['tachyon', 'Kukuku... ciencia']],
+      [['kurisu', 'Tus experimentos no tienen método'], ['tachyon', 'Pero sí resultados'], ['kurisu', '...touché 😤']],
+    ],
+    'mayuri+tachyon': [
+      [['tachyon', '¿Probarías mi pócima?'], ['mayuri', '¿Sabe a karaage?'], ['tachyon', '...ahora sí 🧪']],
+    ],
+    'kurisu+megumin': [
+      [['megumin', '¡La magia de explosión es lo mejor!'], ['kurisu', 'La magia no existe'], ['megumin', '¡¿Quieres comprobarlo?! 💥']],
+    ],
+    'mayuri+megumin': [
+      [['mayuri', '¡Qué lindo sombrero! ¿Lo coso?'], ['megumin', '¡Es un sombrero de archimaga!'], ['mayuri', 'Tuturu~ ✂️']],
+    ],
+    'kurisu+miku': [
+      [['miku', '¿Cantamos? 🎤'], ['kurisu', 'No canto en público'], ['miku', '¡Te escuché en la ducha! ♪']],
+    ],
+    'mayuri+miku': [
+      [['mayuri', '¡Tuturu~ Miku!'], ['miku', '¡Tuturu~! ♪'], ['mayuri', '¡Hagamos tu cosplay! ✂️']],
+    ],
+    'kurisu+teto': [
+      [['teto', '¡Tengo 31 años! ✌️'], ['kurisu', 'Eso es científicamente imposible'], ['teto', '¡Soy una quimera! 😆']],
+    ],
+    'mayuri+teto': [
+      [['teto', '¿Quieres pan? 🥖'], ['mayuri', '¡Cambio por karaage! 🍗'], ['teto', '¡Trato! ✌️']],
+    ],
+    'goldship+kurisu': [
+      [['goldship', '¡Christina! ¡Dropkick!'], ['kurisu', '¡No me llames así!'], ['goldship', '¡Entonces dropkick doble! 🦵']],
+    ],
+    'goldship+mayuri': [
+      [['mayuri', '¡Tuturu~!'], ['goldship', '¡Tuturu~! ⚓'], ['mayuri', '¡Eres divertida, Golshi!']],
+    ],
+    'defoko+kurisu': [
+      [['defoko', 'あ'], ['kurisu', '¿Una voz sintética? Interesante'], ['defoko', 'あ... ¿me vas a analizar? 😨']],
+    ],
+    'defoko+mayuri': [
+      [['mayuri', '¡Tuturu~!'], ['defoko', 'あ~'], ['mayuri', '¡Nos entendemos! 💙']],
+    ],
+    'kurisu+mudkip': [
+      [['kurisu', 'Un anfibio con radar en la aleta...'], ['mudkip', '¡Mudkip!'], ['kurisu', 'Fascinante 🧠']],
+    ],
+    'kotonoha+sekai': [
+      [['sekai', '¡Kotonoha! ¿Ya le hablaste a Makoto?'], ['kotonoha', 'T-todavía no... 😳'], ['sekai', '¡Yo te ayudo! 💌']],
+      [['kotonoha', 'Saionji-san, ¿comemos juntas? 🍱'], ['sekai', '¡Sí! Traje sándwiches 🥪'], ['kotonoha', 'Qué bien ☺️']],
+      [['sekai', '¿Viste a Makoto?'], ['kotonoha', '¿Y tú?'], ['sekai', '...nice boat. ⛵']],
+    ],
+    'clawd+kotonoha': [
+      [['clawd', '¡Hola!'], ['kotonoha', '¡A-ah! H-hola... 😳'], ['clawd', '¿Te asusté? 🦀']],
+      [['kotonoha', '¿Quieres de mi bento? 🍱'], ['clawd', '¡Sí!'], ['kotonoha', 'Ehehe ☺️']],
+    ],
+    'clawd+sekai': [
+      [['sekai', '¡Un cangrejo! ¿Tienes crush?'], ['clawd', '¿Con quién?'], ['sekai', '¡Yo te ayudo! 💌']],
+      [['clawd', '¿Qué es "nice boat"?'], ['sekai', 'Mejor no preguntes'], ['clawd', '...ok ⛵']],
+    ],
+    'kotonoha+mayuri': [
+      [['mayuri', '¡Tuturu~!'], ['kotonoha', 'H-hola... 😳'], ['mayuri', '¡Te haré un cosplay lindo! ✂️']],
+    ],
+    'mayuri+sekai': [
+      [['sekai', '¿Tú también trabajas de mesera?'], ['mayuri', '¡En el May Queen! Nyan~'], ['sekai', '¡Yo en Radish! ☕']],
+    ],
+    'kotonoha+kurisu': [
+      [['kurisu', 'Lees mucho, ¿verdad?'], ['kotonoha', 'Sí... 📖'], ['kurisu', '¡Por fin alguien sensata!']],
+    ],
+    'kurisu+sekai': [
+      [['sekai', '¿Te ayudo con tu crush?'], ['kurisu', '¡N-no tengo crush! 😳'], ['sekai', 'Ajá... 😏']],
+    ],
+    'kotonoha+miku': [
+      [['miku', '¿Cantamos? 🎤'], ['kotonoha', 'M-me da vergüenza...'], ['miku', '¡Yo canto por las dos! ♪']],
+    ],
+    'miku+sekai': [
+      [['sekai', '¡Me encantan tus canciones!'], ['miku', '¡Gracias! ♪'], ['sekai', '¿Me firmas un puerro? 🥬']],
+    ],
+    'mayuri+mudkip': [
+      [['mayuri', '¡Qué lindo! ¡Se parece a Upa!'], ['mudkip', '¡Mud! 💧'], ['mayuri', 'Tuturu~ 💙']],
+    ],
     same: [
       [[0, '¿Viste ese bug?'], [1, 'Sí... da miedo 😨'], [0, '¡Arreglémoslo juntos!']],
       [[0, '¡Hola, gemelo!'], [1, '¡Hola, gemelo!'], [0, '...']],
@@ -338,6 +512,10 @@
     carrot: { rows: ['g.g.......', '.gooooooo.', 'gooOoooOoo', '.ooooooo..'], colors: { o: '#F28C28', O: '#C96A12', g: '#5FB84A' } },
     onigiri: { rows: ['...ww...', '..wwww..', '.wwwwww.', 'wwnnnnww', 'wwnnnnww'], colors: { w: '#F5F5F0', n: '#2E3B2E' } },
     berry: { rows: ['..g..', '.bbb.', 'bbBbb', 'bbbbb', '.bbb.'], colors: { b: '#3F7FD9', B: '#9CC6F5', g: '#4E9A3A' } },
+    drpepper: { rows: ['.ssss.', 'mmmmmm', 'mwwwwm', 'mmmmmm', 'mmwwmm', 'mmmmmm', '.ssss.'], colors: { m: '#7A1F2B', w: '#F4F4F4', s: '#B8BCC6' } },
+    karaage: { rows: ['.kkk.kkk.', 'kKkkkKkkk', 'kkkKkkkKk', '.kkk.kkk.'], colors: { k: '#D99A3A', K: '#A8662A' } },
+    bento: { rows: ['bbbbbbbbb', 'bwwwbyyrb', 'bwwwbyygb', 'bbbbbbbbb'], colors: { b: '#3A2A22', w: '#F4F4F0', y: '#F2D04A', r: '#E5534B', g: '#5FB84A' } },
+    sandwich: { rows: ['.....bb', '...bbgb', '.bbgrbb', 'bbbbbbb'], colors: { b: '#E8C99A', g: '#6CC35A', r: '#E5534B' } },
     potion: { rows: ['.cc.', '.gg.', 'bbbb', 'bBbb', 'bbbb', '.bb.'], colors: { b: '#5B8DEF', B: '#A5E4FF', g: '#C9D6E3', c: '#8B5A2B' } },
   };
   const HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'];
@@ -475,6 +653,24 @@
         const s = Math.max(2, Math.round(S * 0.5));
         ctx.fillStyle = q.color;
         ctx.fillRect(Math.round(q.x), Math.round(q.y - s), s, s);
+      } else if (q.kind === 'boat') {
+        // Barquito de "Nice boat.": no se desvanece hasta el final del recorrido
+        ctx.globalAlpha = clamp((q.life - q.age) * 2, 0, 1);
+        const s = Math.max(2, Math.round(S * 0.7));
+        const flip = q.vx < 0;
+        const rows = ['....w...', '....ww..', '....www.', '....w...', 'hhhhhhhh', '.hhhhhh.'];
+        rows.forEach((row, r) => {
+          for (let c = 0; c < row.length; c++) {
+            if (row[c] === '.') continue;
+            ctx.fillStyle = row[c] === 'w' ? '#F4F4F4' : '#8A5A3C';
+            const cx = flip ? row.length - 1 - c : c;
+            ctx.fillRect(Math.round(q.x + (cx - 4) * s), Math.round(q.y + (r - rows.length) * s), s, s);
+          }
+        });
+        ctx.font = `bold 10px ${theme.font}`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = textColor();
+        ctx.fillText('Nice boat.', q.x, q.y - rows.length * s - 4);
       } else if (q.kind === 'boom') {
         // Cúpula de fuego que crece desde el suelo
         const r = 12 + (q.age / q.life) * 60;
@@ -1056,6 +1252,90 @@
           p.boost('happy', 8);
           p.setState('idle');
         }
+      },
+    },
+
+    // Kurisu da una clase de ciencia: levanta el dedo y suelta fórmulas
+    lecture: {
+      enter(p) {
+        p.data.dur = rand(4, 5.5);
+        p.data.f = 0;
+        p.say(phr(p, 'lecture'), 2.5);
+      },
+      update(p, dt) {
+        p.pose.look = 1;
+        p.pose.armF = 'up';
+        p.pose.mouth = Math.floor(p.t * 5) % 2 === 0;
+        if ((p.data.f -= dt) <= 0) {
+          p.data.f = 0.45;
+          spawn('text', p.x + p.dir * p.halfW(), p.top() + p.u() * 2, {
+            text: pick(['E=mc²', '∫dx', 'Σ', 'λ', 'ψ', '🧠', 'DNA']), vx: p.dir * rand(5, 20), vy: -20, life: 1.6, size: 10, color: '#7DD3FC',
+          });
+        }
+        if (p.t > p.data.dur) {
+          p.say(phr(p, 'lectureEnd'), 2.5);
+          p.boost('happy', 6);
+          p.setState('idle');
+        }
+      },
+    },
+
+    // Kotonoha se sonroja e intenta confesarse... y se arrepiente
+    shy: {
+      enter(p) {
+        p.data.h = 0;
+        p.say(phr(p, 'shy'), 2.5);
+      },
+      update(p, dt) {
+        p.pose.blush = true;
+        p.pose.eyes = p.t > 1.5 ? 'closed' : 'open';
+        p.pose.armB = p.pose.armF = 'low';
+        p.pose.look = Math.floor(p.t) % 2;
+        if ((p.data.h -= dt) <= 0) {
+          p.data.h = 0.7;
+          hearts(p.x, p.top(), 1);
+        }
+        if (p.t > 3.5) {
+          p.say(phr(p, 'shyEnd'), 2.5);
+          p.boost('happy', 6);
+          p.setState('idle');
+        }
+      },
+    },
+
+    // Sekai señala un barquito que cruza el suelo: "Nice boat."
+    niceboat: {
+      enter(p) {
+        p.say(phr(p, 'niceboat'), 2.5);
+        const from = p.dir > 0 ? -30 : W + 30;
+        spawn('boat', from, groundY, { vx: p.dir * 70, vy: 0, life: (W + 60) / 70 });
+      },
+      update(p) {
+        p.pose.armF = 'up';
+        p.pose.look = 1;
+        p.pose.eyes = 'big';
+        if (p.t > 3) p.setState('idle');
+      },
+    },
+
+    // Mayuri saluda con su "Tuturu~" y muestra su Upa
+    tuturu: {
+      enter(p) {
+        p.say(phr(p, 'tuturu'), 2.5);
+        sparkles(p.x, p.top(), 6);
+      },
+      update(p, dt) {
+        p.pose.eyes = 'happy';
+        p.pose.armF = 'up';
+        p.pose.prop = 'upa';
+        p.pose.propFrame = Math.floor(p.t * 3) % 2;
+        p.pose.bob = Math.floor(p.t * 3) % 2 ? -p.u() : 0;
+        p.boost('happy', dt * 2);
+        if ((p.data.n = (p.data.n || 0) - dt) <= 0) {
+          p.data.n = 0.5;
+          note(p, '#5AA9E6');
+        }
+        if (p.t > 3) p.setState('idle');
       },
     },
 
@@ -1801,6 +2081,13 @@
       px(2, 2, 1, 1, L.witchBand);
       px(15, 2, 1, 1, L.witchBand);
     }
+    // Sombrero de ala con cinta (Mayuri)
+    if (L.sunHat) {
+      px(6, -2, 6, 1, L.sunHat);
+      px(5, -1, 8, 2, L.sunHat);
+      px(5, 0, 8, 1, L.sunHatBand);
+      px(3, 1, 12, 1, L.sunHat);
+    }
     // Boina con "UTAU" y audífonos (Defoko)
     if (L.beret) {
       px(6, -2, 7, 1, L.beret);
@@ -1904,6 +2191,13 @@
     } else if (po.prop === 'mic') {
       px(14, 2, 1, 2, '#3A3A44');
       px(14, 1, 1, 1, po.propFrame ? '#FFD65C' : '#B8BCC6');
+    } else if (po.prop === 'upa') {
+      // Upa: muñequito verde y redondo de Mayuri; alterna con el Metal Upa plateado
+      const c = po.propFrame ? '#B8BCC6' : '#6CC35A';
+      px(13, 1, 3, 3, c);
+      px(14, 0, 1, 1, c);
+      px(13, 2, 1, 1, EYE);
+      px(15, 2, 1, 1, EYE);
     } else if (po.prop === 'flask') {
       px(14, 0, 1, 1, '#CFE8F0');
       px(13, 1, 3, 3, '#CFE8F0');
@@ -2278,7 +2572,7 @@
     if (!p) { statsEl.innerHTML = ''; return; }
     const bar = (icon, v, cls, label) =>
       `<span class="stat" title="${label}: ${Math.round(v)}%">${icon}<span class="bar ${cls}${v < 25 ? ' low' : ''}"><div style="width:${v.toFixed(0)}%"></div></span></span>`;
-    const foodIcon = { cookie: '🍪', leek: '🥬', bread: '🥖', yakisoba: '🍜', carrot: '🥕', onigiri: '🍙', potion: '🧪', berry: '🫐' }[p.sp.food];
+    const foodIcon = { cookie: '🍪', leek: '🥬', bread: '🥖', yakisoba: '🍜', carrot: '🥕', onigiri: '🍙', potion: '🧪', berry: '🫐', drpepper: '🥤', karaage: '🍗', bento: '🍱', sandwich: '🥪' }[p.sp.food];
     statsEl.innerHTML =
       `<span class="name" title="${esc(p.name)}">${esc(p.name)}</span>` +
       bar(foodIcon, p.hunger, 'hunger', 'Comida') +

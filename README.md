@@ -47,6 +47,10 @@ una mascota para seleccionarla (su nombre sale arriba) y pulsa ✨.
 | 🧪 **Agnes Tachyon**        | 🥕 zanahorias  | Prepara pócimas que salen bien... o explotan 💥           |
 | 💥 **Megumin**              | 🧪 maná        | Recita su conjuro, lanza **¡EXPLOSIÓN!** y se desmaya     |
 | 💧 **Mudkip**               | 🫐 bayas Aranja | Usa **Pistola Agua** 💦 y moja a quien tenga enfrente    |
+| 🧠 **Kurisu Makise**        | 🥤 Dr Pepper   | Da una clase de ciencia (¡no la llames Christina!)       |
+| 🍗 **Mayuri Shiina**        | 🍗 karaage     | "Tuturu~ ♪" y te muestra su Upa 💚                       |
+| 📖 **Kotonoha Katsura**     | 🍱 bento       | Se sonroja e intenta confesarse... y se arrepiente 😳    |
+| ⛵ **Sekai Saionji**        | 🥪 sándwiches  | Señala un barquito que pasa: "Nice boat."                |
 
 ## Juntos es mejor
 
@@ -98,10 +102,11 @@ despedir a una mascota y cambiar fondo.
 Hecho con cariño por ChrisNoodles y amigos. Todos los sprites son fan art propio en pixel art.
 
 Proyecto de fans no oficial, sin fines de lucro, sin relación con Anthropic, Crypton Future Media,
-TWINDRILL, Cygames, Kadokawa, Nintendo, Game Freak ni The Pokémon Company. Clawd y Claude pertenecen a
+TWINDRILL, Cygames, Kadokawa, Nintendo, Game Freak, The Pokémon Company, MAGES., Nitroplus ni Overflow. Clawd y Claude pertenecen a
 Anthropic; Hatsune Miku a Crypton Future Media; Kasane Teto a TWINDRILL; Defoko (Uta Utane) a UTAU;
 Gold Ship y Agnes Tachyon (Uma Musume Pretty Derby) a Cygames; Megumin (KonoSuba) a Kadokawa; Mudkip
-(Pokémon) a Nintendo, Game Freak y The Pokémon Company. Si eres titular de alguno de estos derechos y
+(Pokémon) a Nintendo, Game Freak y The Pokémon Company; Kurisu Makise y Mayuri Shiina (Steins;Gate) a
+MAGES. y Nitroplus; Kotonoha Katsura y Sekai Saionji (School Days) a Overflow. Si eres titular de alguno de estos derechos y
 quieres que se retire un personaje, abre un issue y lo atenderemos.
 
 El código está bajo licencia [MIT](LICENSE).

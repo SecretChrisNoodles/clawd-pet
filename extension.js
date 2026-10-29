@@ -102,7 +102,7 @@ function readConfig() {
   };
 }
 
-const SPECIES_ICONS = { clawd: '🦀', miku: '🎤', teto: '🥖', goldship: '⚓', tachyon: '🧪', defoko: '🍙', megumin: '💥', mudkip: '💧' };
+const SPECIES_ICONS = { clawd: '🦀', miku: '🎤', teto: '🥖', goldship: '⚓', tachyon: '🧪', defoko: '🍙', megumin: '💥', mudkip: '💧', kurisu: '🧠', mayuri: '🍗', kotonoha: '📖', sekai: '⛵' };
 
 async function pickPetToRemove(pets, selectedId) {
   if (!pets.length) {
@@ -171,6 +171,10 @@ function activate(context) {
         { label: '🍙 Defoko (Uta Utane)', description: 'la voz por defecto de UTAU: canta "あ"', value: 'defoko', name: 'Defoko' },
         { label: '💥 Megumin', description: 'archimaga carmesí: ¡EXPLOSIÓN!', value: 'megumin', name: 'Megumin' },
         { label: '💧 Mudkip', description: 'pokémon de agua: ¡Pistola Agua!', value: 'mudkip', name: 'Mudkip' },
+        { label: '🧠 Kurisu Makise', description: 'neurocientífica de Steins;Gate (¡no la llames Christina!)', value: 'kurisu', name: 'Kurisu' },
+        { label: '🍗 Mayuri Shiina', description: 'Steins;Gate: Tuturu~ ♪ y su Upa', value: 'mayuri', name: 'Mayuri' },
+        { label: '📖 Kotonoha Katsura', description: 'School Days: tímida, trae bento para dos', value: 'kotonoha', name: 'Kotonoha' },
+        { label: '⛵ Sekai Saionji', description: 'School Days: alegre... Nice boat.', value: 'sekai', name: 'Sekai' },
       ];
       const character = await vscode.window.showQuickPick(characters, { placeHolder: '¿A quién quieres invocar?' });
       if (!character) return;

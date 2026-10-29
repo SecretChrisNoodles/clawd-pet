@@ -2,7 +2,7 @@
   "name": "clawd-pet",
   "displayName": "Clawd Pet",
   "description": "Una mascota virtual inspirada en Clawd, la mascota de Claude Code, que vive en tu VS Code.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "ChrisNoodles",
   "license": "MIT",
   "icon": "media/icon.png",
