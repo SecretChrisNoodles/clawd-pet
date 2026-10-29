@@ -102,7 +102,7 @@ function readConfig() {
   };
 }
 
-const SPECIES_ICONS = { clawd: '🦀', miku: '🎤', teto: '🥖', goldship: '⚓', tachyon: '🧪', defoko: '🍙', megumin: '💥', mudkip: '💧', kurisu: '🧠', mayuri: '🍗', kotonoha: '📖', sekai: '⛵' };
+const SPECIES_ICONS = { clawd: '🦀', miku: '🎤', teto: '🥖', goldship: '⚓', tachyon: '🧪', defoko: '🍙', megumin: '💥', mudkip: '💧', kurisu: '🧠', mayuri: '🍗', kotonoha: '📖', sekai: '⛵', rei: '🔵', asuka: '🔴' };
 
 async function pickPetToRemove(pets, selectedId) {
   if (!pets.length) {
@@ -175,6 +175,8 @@ function activate(context) {
         { label: '🍗 Mayuri Shiina', description: 'Steins;Gate: Tuturu~ ♪ y su Upa', value: 'mayuri', name: 'Mayuri' },
         { label: '📖 Kotonoha Katsura', description: 'School Days: tímida, trae bento para dos', value: 'kotonoha', name: 'Kotonoha' },
         { label: '⛵ Sekai Saionji', description: 'School Days: alegre... Nice boat.', value: 'sekai', name: 'Sekai' },
+        { label: '🔵 Rei Ayanami', description: 'Evangelion: callada... y despliega su AT Field', value: 'rei', name: 'Rei' },
+        { label: '🔴 Asuka Langley', description: 'Evangelion: ¡¿Anta baka?! (y los jueves, ¡feliz jueves!)', value: 'asuka', name: 'Asuka' },
       ];
       const character = await vscode.window.showQuickPick(characters, { placeHolder: '¿A quién quieres invocar?' });
       if (!character) return;

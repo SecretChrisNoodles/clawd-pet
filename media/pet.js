@@ -125,6 +125,25 @@
         tie: '#C8323C', sleeve: '#F4F0E6', skirt: '#2A2C3E', trim: '#2A2C3E', leg: '#26222E', boot: '#3A2A22',
       },
     },
+    // Evangelion: plugsuits (tight: sin falda) y clips de interfaz en el pelo
+    rei: {
+      w: 18, h: 19, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Rei',
+      food: 'ramen', tails: 'bob', solo: 'atfield',
+      look: {
+        hair: '#A8C8E8', hairDark: '#7FA3CC', eye: '#D6303B', skin: '#FFE3D3', shirt: '#F2F2F5',
+        tie: '#26262E', sleeve: '#F2F2F5', cuff: '#26262E', hand: '#F2F2F5', skirt: '#F2F2F5', trim: '#26262E',
+        leg: '#F2F2F5', boot: '#F2F2F5', tight: true, clips: '#26262E',
+      },
+    },
+    asuka: {
+      w: 18, h: 19, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Asuka',
+      food: 'wurst', tails: 'straight', solo: 'baka',
+      look: {
+        hair: '#E2703A', hairDark: '#B8532A', eye: '#3A7FD8', skin: '#FFE3D3', shirt: '#D6303B',
+        tie: '#26262E', sleeve: '#D6303B', cuff: '#26262E', hand: '#D6303B', skirt: '#D6303B', trim: '#26262E',
+        leg: '#D6303B', boot: '#D6303B', tight: true, clips: '#D6303B', clipsTop: true,
+      },
+    },
     sekai: {
       w: 18, h: 19, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Sekai',
       food: 'sandwich', tails: 'bob', ahoge: true, solo: 'niceboat',
@@ -296,7 +315,33 @@
       hug: ['¡Abrazooo! 💕'],
       niceboat: ['¡Miren, un barco! ⛵', 'Nice boat.', '¿Y ese barco? ⛵'],
     },
+    rei: {
+      idle: ['...', 'Ayanami Rei.', '...no sé qué decir', 'Si me muero, hay reemplazo', '¿Esto es estar feliz?', '...ramen sin carne 🍜'],
+      hungry: ['...ramen. Sin carne.', 'Tengo hambre... creo'],
+      yum: ['...está rico 🍜', 'Gracias por la comida.'],
+      hello: ['...hola.', 'Ayanami Rei.'],
+      pet: ['...?', '...esto se siente cálido', '...gracias.'],
+      hug: ['...esto es un abrazo, ¿verdad?'],
+      wake: ['...', 'Ya desperté.'],
+      atfield: ['AT Field, desplegado.', '...barrera.', 'Campo de terror absoluto.'],
+    },
+    asuka: {
+      idle: [
+        '¡Soy Asuka Langley Soryu! 😤', '¡¿Anta baka?! 💢', 'Piloto de la Unidad 02 🔴', '¡Soy la mejor piloto!',
+        'Hmph. 😤', '¿Dónde está el tonto de Shinji?', 'Graduada de universidad a los 13 años, por cierto',
+      ],
+      hungry: ['¡Tengo hambre! ¿Y la comida? 💢', '¡Quiero Wurst! 🌭'],
+      yum: ['Nada mal... 🌭', '¡Lecker! 😋'],
+      hello: ['¡Asuka Langley Soryu, presente! 😤', '¡Hola! Bueno... hola. Hmph.'],
+      pet: ['¡¿Q-qué haces?! 💢', '¡No me toques, baka! 😳', '...b-bueno, solo un poco'],
+      hug: ['¡N-no te acostumbres! 😳'],
+      baka: ['¡¿Anta baka?! 💢', '¡¿Eres tonto o qué?! 💢', '¡Baka, baka, baka! 💢'],
+      // Solo los jueves: el meme "Feliz jueves"
+      jueves: ['¡Feliz jueves! 🎉', '¡FELIZ JUEVES! 😤', 'Hoy es jueves. ¡Feliz jueves! 🎉', 'Que tengas un feliz jueves 😤'],
+    },
   };
+
+  const isThursday = () => new Date().getDay() === 4;
 
   // Diálogos: [especie que habla, texto]. En "same" se usa el índice del participante.
   const DIALOGUES = {
@@ -456,6 +501,41 @@
     'kurisu+mudkip': [
       [['kurisu', 'Un anfibio con radar en la aleta...'], ['mudkip', '¡Mudkip!'], ['kurisu', 'Fascinante 🧠']],
     ],
+    'asuka+rei': [
+      [['asuka', '¡Niña modelo! ¿Por qué tan callada?'], ['rei', '...'], ['asuka', '¡¿Anta baka?! 💢']],
+      [['rei', 'Segunda niña.'], ['asuka', '¡Tengo nombre! ¡Asuka!'], ['rei', '...Segunda niña.']],
+      [['asuka', '¿Ramen sin carne? Qué aburrida'], ['rei', 'No me gusta la carne.'], ['asuka', 'Hmph. Más Wurst para mí 🌭']],
+    ],
+    'asuka+clawd': [
+      [['asuka', '¡Tú! ¿Eres una IA?'], ['clawd', "You're absolutely right!"], ['asuka', '¡No me des la razón, baka! 💢']],
+      [['clawd', '¿Te ayudo con algo?'], ['asuka', '¡No necesito ayuda de nadie!'], ['clawd', '...ok 🦀']],
+    ],
+    'clawd+rei': [
+      [['clawd', '¡Hola!'], ['rei', '...hola.'], ['clawd', '...¿jugamos?']],
+      [['rei', '¿Eres feliz siendo un cangrejo?'], ['clawd', '¡Sí! 🦀'], ['rei', '...ya veo.']],
+    ],
+    'asuka+kurisu': [
+      [['asuka', 'Yo me gradué a los 13'], ['kurisu', 'Yo publiqué en Science a los 17'], ['asuka', '...Hmph. 😤']],
+      [['kurisu', 'No soy tsundere'], ['asuka', '¡Yo tampoco!'], ['kurisu', '...claro que no 😏']],
+    ],
+    'kurisu+rei': [
+      [['kurisu', '¿Te puedo hacer unas preguntas? 🧠'], ['rei', '...'], ['kurisu', 'Tomaré eso como un sí']],
+    ],
+    'defoko+rei': [
+      [['defoko', 'あ'], ['rei', '...'], ['defoko', 'あ...']],
+    ],
+    'mayuri+rei': [
+      [['mayuri', '¡Tuturu~!'], ['rei', '...tuturu.'], ['mayuri', '¡Lo dijo! 💙']],
+    ],
+    'asuka+megumin': [
+      [['megumin', '¡Mi nombre es Megumin!'], ['asuka', '¡Y yo soy Asuka Langley Soryu!'], ['megumin', '...nombre largo 😤']],
+    ],
+    'asuka+goldship': [
+      [['goldship', '¿Carrera? ¡Golshi gana!'], ['asuka', '¡Yo nunca pierdo! 😤'], ['goldship', '¡Dropkick para la ganadora! 🦵']],
+    ],
+    'asuka+miku': [
+      [['miku', '¿Cantamos? 🎤'], ['asuka', '¡Solo si soy la principal!'], ['miku', '¡Dueto, entonces! ♪']],
+    ],
     'kotonoha+sekai': [
       [['sekai', '¡Kotonoha! ¿Ya le hablaste a Makoto?'], ['kotonoha', 'T-todavía no... 😳'], ['sekai', '¡Yo te ayudo! 💌']],
       [['kotonoha', 'Saionji-san, ¿comemos juntas? 🍱'], ['sekai', '¡Sí! Traje sándwiches 🥪'], ['kotonoha', 'Qué bien ☺️']],
@@ -516,6 +596,8 @@
     karaage: { rows: ['.kkk.kkk.', 'kKkkkKkkk', 'kkkKkkkKk', '.kkk.kkk.'], colors: { k: '#D99A3A', K: '#A8662A' } },
     bento: { rows: ['bbbbbbbbb', 'bwwwbyyrb', 'bwwwbyygb', 'bbbbbbbbb'], colors: { b: '#3A2A22', w: '#F4F4F0', y: '#F2D04A', r: '#E5534B', g: '#5FB84A' } },
     sandwich: { rows: ['.....bb', '...bbgb', '.bbgrbb', 'bbbbbbb'], colors: { b: '#E8C99A', g: '#6CC35A', r: '#E5534B' } },
+    ramen: { rows: ['..nnnnn..', '.nwnynnw.', 'rrrrrrrrr', '.rrrrrrr.', '..rrrrr..'], colors: { n: '#F2D48A', w: '#F4F4F0', y: '#F2D04A', r: '#C8323C' } },
+    wurst: { rows: ['..sssss..', '.sSssSss.', 'sssssssss', 'ppppppppp'], colors: { s: '#B8603A', S: '#8A4228', p: '#EDEDED' } },
     potion: { rows: ['.cc.', '.gg.', 'bbbb', 'bBbb', 'bbbb', '.bb.'], colors: { b: '#5B8DEF', B: '#A5E4FF', g: '#C9D6E3', c: '#8B5A2B' } },
   };
   const HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'];
@@ -536,6 +618,8 @@
   }
 
   function phr(p, key) {
+    const jueves = SPECIAL[p.species] && SPECIAL[p.species].jueves;
+    if (jueves && isThursday() && (key === 'hello' || (key === 'idle' && Math.random() < 0.5))) return pick(jueves);
     const own = SPECIAL[p.species] && SPECIAL[p.species][key];
     if (own && (key !== 'idle' || Math.random() < 0.6)) return pick(own);
     return pick(PHRASES[key] || ['...']);
@@ -653,6 +737,22 @@
         const s = Math.max(2, Math.round(S * 0.5));
         ctx.fillStyle = q.color;
         ctx.fillRect(Math.round(q.x), Math.round(q.y - s), s, s);
+      } else if (q.kind === 'atfield') {
+        // AT Field: octágonos naranjas concéntricos que crecen y se desvanecen
+        const r = 10 + (q.age / q.life) * 30;
+        ctx.strokeStyle = '#FF9A3C';
+        ctx.lineWidth = 2;
+        for (const f of [1, 0.6]) {
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const a = Math.PI / 8 + (i * Math.PI) / 4;
+            const x = q.x + Math.cos(a) * r * f * 0.6, y = q.y + Math.sin(a) * r * f;
+            if (i) ctx.lineTo(x, y);
+            else ctx.moveTo(x, y);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
       } else if (q.kind === 'boat') {
         // Barquito de "Nice boat.": no se desvanece hasta el final del recorrido
         ctx.globalAlpha = clamp((q.life - q.age) * 2, 0, 1);
@@ -1300,6 +1400,66 @@
           p.boost('happy', 6);
           p.setState('idle');
         }
+      },
+    },
+
+    // Rei despliega un AT Field: un octágono naranja que se expande
+    atfield: {
+      enter(p) {
+        p.say(phr(p, 'atfield'), 2.5);
+        p.data.k = 0;
+      },
+      update(p, dt) {
+        p.pose.armF = 'up';
+        p.pose.look = 1;
+        if ((p.data.k -= dt) <= 0 && p.t < 2.4) {
+          p.data.k = 0.6;
+          spawn('atfield', p.x + p.dir * (p.halfW() + 6), p.y - p.height() / 2, { vy: 0, life: 1.2 });
+        }
+        if (p.t > 3) p.setState('idle');
+      },
+    },
+
+    // Asuka: "¡¿Anta baka?!" a la mascota más cercana; los jueves, "¡Feliz jueves!"
+    baka: {
+      enter(p) {
+        p.data.jueves = isThursday();
+        if (p.data.jueves) {
+          p.say(pick(SPECIAL.asuka.jueves), 3);
+          // Por encima del globo de diálogo, sin salirse de la ventana
+          spawn('text', clamp(p.x, 70, Math.max(70, W - 70)), Math.max(24, p.top() - 42), {
+            text: '¡FELIZ JUEVES!', vy: -6, life: 2.5, size: 16, color: '#FFD65C',
+          });
+          return;
+        }
+        const others = pets.filter((q) => q !== p && q.free());
+        const target = others.sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+        if (target) {
+          p.dir = Math.sign(target.x - p.x) || p.dir;
+          target.dir = -p.dir;
+          target.setState('think', { text: pick(['¿E-eh? 😰', '¿Yo qué hice?', '...']) });
+        }
+        p.say(phr(p, 'baka'), 2.5);
+        spawn('text', p.x + p.dir * p.halfW(), p.top(), { text: '💢', vy: -15, life: 1.5, size: 14 });
+      },
+      update(p, dt) {
+        p.pose.look = 1;
+        if (p.data.jueves) {
+          p.pose.eyes = 'happy';
+          p.pose.armB = p.pose.armF = Math.floor(p.t * 4) % 2 ? 'up' : 'mid';
+          p.pose.bob = Math.floor(p.t * 4) % 2 ? -p.u() : 0;
+          if ((p.data.c = (p.data.c || 0) - dt) <= 0) {
+            p.data.c = 0.15;
+            spawn('spark', p.x + rand(-30, 30), p.top() - 10, {
+              vx: rand(-40, 40), vy: -rand(60, 120), life: 1.2, color: pick(['#FFD65C', '#E5534B', '#7DD3FC', '#A5F3A1', '#FF7EB6']),
+            });
+          }
+          if (p.t > 3) p.setState('idle');
+          return;
+        }
+        p.pose.armF = 'up';
+        p.pose.armB = 'low';
+        if (p.t > 2.2) p.setState('idle');
       },
     },
 
@@ -2020,9 +2180,15 @@
       });
     }
 
-    px(5, 11, 8, 1, L.skirt);
-    px(4, 12, 10, 2, L.skirt);
-    px(4, 13, 10, 1, L.trim);
+    if (L.tight) {
+      // Traje ajustado (plugsuit): caderas del ancho de las piernas, sin falda
+      px(6, 11, 6, 3, L.skirt);
+      px(6, 11, 6, 1, L.trim);
+    } else {
+      px(5, 11, 8, 1, L.skirt);
+      px(4, 12, 10, 2, L.skirt);
+      px(4, 13, 10, 1, L.trim);
+    }
     px(6, 8, 6, 3, L.shirt);
     if (L.collar) {
       px(7, 8, 1, 1, L.collar);
@@ -2080,6 +2246,14 @@
       px(2, 2, 14, 1, L.witchHat);
       px(2, 2, 1, 1, L.witchBand);
       px(15, 2, 1, 1, L.witchBand);
+    }
+    // Clips de interfaz de Evangelion: a los lados (Rei) o arriba como orejitas (Asuka)
+    if (L.clips) {
+      for (const side of [-1, 1]) {
+        const X = mirror(side);
+        if (L.clipsTop) px(X(5, 2), 0, 2, 1, L.clips);
+        else px(X(4, 1), 3, 1, 2, L.clips);
+      }
     }
     // Sombrero de ala con cinta (Mayuri)
     if (L.sunHat) {
@@ -2572,7 +2746,7 @@
     if (!p) { statsEl.innerHTML = ''; return; }
     const bar = (icon, v, cls, label) =>
       `<span class="stat" title="${label}: ${Math.round(v)}%">${icon}<span class="bar ${cls}${v < 25 ? ' low' : ''}"><div style="width:${v.toFixed(0)}%"></div></span></span>`;
-    const foodIcon = { cookie: '🍪', leek: '🥬', bread: '🥖', yakisoba: '🍜', carrot: '🥕', onigiri: '🍙', potion: '🧪', berry: '🫐', drpepper: '🥤', karaage: '🍗', bento: '🍱', sandwich: '🥪' }[p.sp.food];
+    const foodIcon = { cookie: '🍪', leek: '🥬', bread: '🥖', yakisoba: '🍜', carrot: '🥕', onigiri: '🍙', potion: '🧪', berry: '🫐', drpepper: '🥤', karaage: '🍗', bento: '🍱', sandwich: '🥪', ramen: '🍜', wurst: '🌭' }[p.sp.food];
     statsEl.innerHTML =
       `<span class="name" title="${esc(p.name)}">${esc(p.name)}</span>` +
       bar(foodIcon, p.hunger, 'hunger', 'Comida') +
