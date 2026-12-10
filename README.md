@@ -123,7 +123,7 @@ works on your project:
 
 **What you need**
 
-- Clawd Pet **0.3.0** or newer.
+- Clawd Pet **0.4.0** or newer.
 - [Claude Code](https://claude.com/claude-code): the CLI in a terminal, or the Claude Code extension
   for VS Code. Both read the same settings, so both work.
 - [Node.js](https://nodejs.org) installed, with the `node` command on your `PATH`. Check it by
