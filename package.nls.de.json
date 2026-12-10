@@ -25,5 +25,8 @@
   "config.speechBubbles": "Haustiere sprechen in Sprechblasen.",
   "config.reactToEditor": "Haustiere reagieren, wenn du speicherst, Fehler auftauchen oder du Code schreibst.",
   "config.language.0": "Automatisch (Sprache von VS Code)",
-  "config.language": "Sprache der Haustiere und Menüs."
+  "config.language": "Sprache der Haustiere und Menüs.",
+  "command.connectClaude": "Mit Claude Code verbinden",
+  "command.disconnectClaude": "Von Claude Code trennen",
+  "config.claudeCode": "Die Haustiere programmieren mit, während Claude Code arbeitet. Führe vorher den Befehl „Clawd: Mit Claude Code verbinden“ aus."
 }

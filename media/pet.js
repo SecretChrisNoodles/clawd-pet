@@ -734,9 +734,9 @@
             text: pick(['{ }', '</>', '=>', '()', '01', '✓', ';']), vx: rand(-8, 8), vy: -22, life: 1.6, size: 9, color: '#7DD3FC',
           });
         }
-        if (p.t > p.data.dur) {
+        if (p.data.claude ? !claude : p.t > p.data.dur) {
           p.boost('happy', 8);
-          p.say(pick(PHRASES.codeDone));
+          if (!p.data.claude) p.say(pick(PHRASES.codeDone));
           p.setState('idle');
         }
       },
@@ -2379,6 +2379,70 @@
     }
   }
 
+  // ---------------------------------------------------------------- Claude Code
+  // Mientras Claude trabaja (eventos de sus hooks), las mascotas libres se ponen a programar juntas
+
+  let claude = null; // { quiet: s sin eventos, talk: s hasta la próxima frase, tool }
+  const TOOL_KIND = {
+    Read: 'read', Grep: 'read', Glob: 'read', LS: 'read', Edit: 'edit', MultiEdit: 'edit', Write: 'edit', NotebookEdit: 'edit',
+    Bash: 'bash', PowerShell: 'bash', WebFetch: 'web', WebSearch: 'web', Task: 'agent', Agent: 'agent',
+  };
+  // Las libres se ponen a programar; las que ya programaban por su cuenta se unen al equipo
+  const recruit = () => pets.forEach((p) => {
+    if (p.state === 'code') p.data.claude = true;
+    else if (p.free()) p.setState('code', { claude: true });
+  });
+
+  function onClaude(msg) {
+    switch (msg.event) {
+      case 'UserPromptSubmit':
+      case 'PreToolUse': {
+        const starting = !claude;
+        claude = claude || { talk: 6 };
+        claude.quiet = 0;
+        if (msg.tool) claude.tool = msg.tool;
+        recruit();
+        const p = starting && (pets.find((q) => q.species === 'clawd' && q.state === 'code') || pets.find((q) => q.state === 'code'));
+        if (p) p.say(pick(PHRASES.claudeStart), 2.5);
+        break;
+      }
+      case 'Notification': {
+        const awake = pets.filter((q) => q.grounded() && q.state !== 'sleep');
+        const p = awake.find((q) => q.species === 'clawd') || awake[0];
+        if (p) {
+          p.setState('wave');
+          p.say(pick(PHRASES.claudeNeedsYou), 4);
+        }
+        break;
+      }
+      case 'Stop': {
+        if (!claude) return;
+        claude = null;
+        const team = pets.filter((q) => q.state === 'code' && q.data.claude);
+        team.forEach((q) => {
+          q.boost('happy', 10);
+          q.setState(q.sp.singer ? 'sing' : 'dance');
+        });
+        if (team.length) pick(team).say(pick(PHRASES.claudeDone), 3);
+        break;
+      }
+    }
+  }
+
+  // Cada pocos segundos alguien comenta: Clawd cuenta qué hace Claude, los demás lo animan
+  function updateClaude(dt) {
+    if (!claude) return;
+    // Sin noticias en 2 minutos (Claude cerrado o cancelado): cada uno vuelve a lo suyo
+    if ((claude.quiet += dt) > 120) { claude = null; return; }
+    if ((claude.talk -= dt) > 0) return;
+    claude.talk = rand(7, 12);
+    const team = pets.filter((q) => q.state === 'code' && q.data.claude && !q.bubble);
+    if (!team.length) return;
+    const p = pick(team);
+    const kind = TOOL_KIND[claude.tool];
+    p.say(pick(p.species === 'clawd' ? PHRASES['claude_' + kind] || PHRASES.claudeWork : PHRASES.claudeHelp), 2.5);
+  }
+
   // ---------------------------------------------------------------- HUD y guardado
 
   function renderHud() {
@@ -2515,6 +2579,9 @@
       case 'event':
         onEditorEvent(msg.event);
         break;
+      case 'claude':
+        onClaude(msg);
+        break;
     }
   });
 
@@ -2531,6 +2598,7 @@
     for (const p of pets) p.update(dt);
     updateObjects(dt);
     updateParticles(dt);
+    updateClaude(dt);
 
     if ((socialT -= dt) <= 0) {
       socialT = rand(12, 25);

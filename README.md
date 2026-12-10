@@ -1,19 +1,32 @@
 # Clawd Pet 🦀
 
-🌐 [Español](README.md) · **English** · [Deutsch](README.de.md)
+🌐 **English** · [Español](README.es.md) · [Deutsch](README.de.md)
 
 **A pixel art virtual pet that lives in your VS Code.** It walks, eats, sleeps, dances, codes
 with you and reacts to what you do in the editor. Invite some friends and watch them chat, play,
 sing... and hand out the occasional dropkick.
+
+- 🦀 15 characters, each with their own food, phrases and special animation
+- 🤖 **Codes along with [Claude Code](#code-with-claude-)** while Claude works on your project
+- 🌐 Speaks **English, Español and Deutsch**
 
 > Free, non-profit fan project. It is not official and is not affiliated with any of the brands or
 > characters that appear in it (see [Credits](#credits)).
 
 ## Getting started
 
-1. Install the extension.
+1. Install the extension (see below).
 2. Open the **Explorer** (`Ctrl+Shift+E`): the **Clawd** view appears at the bottom.
 3. Done! Clawd drops from the sky and starts doing its thing.
+
+**Installing from a `.vsix` file**
+
+- **Windows, the easy way:** put `instalar.bat` in the same folder as `clawd-pet-<version>.vsix`
+  and double-click it. Then reload VS Code (`Ctrl+Shift+P` → **Developer: Reload Window**).
+- **Any system:** in VS Code open Extensions (`Ctrl+Shift+X`) → **⋯** menu → **Install from VSIX...**
+  and pick the file. Or from a terminal: `code --install-extension clawd-pet-<version>.vsix`.
+- **Building it yourself** (Windows, no Node or `vsce` needed):
+  `powershell -ExecutionPolicy Bypass -File build-vsix.ps1` creates the `.vsix` in the project folder.
 
 View too small? Drag it to the bottom panel or the secondary sidebar and resize it.
 
@@ -80,11 +93,98 @@ With two or more pets, they play with each other on their own (or when you press
 | Down to 0 errors       | Party! Everyone dances and sings 🎉  |
 | Type code              | Pull out their laptops and code with you |
 
+## Speaks your language 🌐
+
+Pets, menus and settings are available in **English**, **Español** and **Deutsch**. By default
+(`clawdPet.language: auto`) they follow VS Code's display language, and fall back to English for any
+other language. To pick one yourself, open Settings (`Ctrl+,`), search for `clawdPet.language` and
+choose `en`, `es` or `de`: the pets switch instantly, no reload needed.
+
+> Command and setting names in VS Code's menus always follow VS Code's own display language
+> (`Ctrl+Shift+P` → **Configure Display Language**).
+>
+> One exception, on purpose: Asuka always says **"¡Feliz jueves!"** in Spanish. The meme was born
+> in Spanish, so it stays that way.
+
+## Code with Claude 🤖
+
+If you use [Claude Code](https://claude.com/claude-code), your pets can code along while Claude
+works on your project:
+
+| What Claude does              | What the pets do                                               |
+| ----------------------------- | -------------------------------------------------------------- |
+| Starts working                | Everyone pulls out their laptop and codes together 💻          |
+| Reads, edits or runs commands | Clawd narrates ("Reading the code... 📖") and the others cheer 💪 |
+| Asks for permission or waits  | Clawd waves at you: "You're needed! 👋"                        |
+| Finishes                      | They celebrate the teamwork! 🎉                                |
+| Goes quiet for 2 minutes      | Everyone goes back to what they were doing                     |
+
+### Setup tutorial
+
+**What you need**
+
+- Clawd Pet **0.3.0** or newer.
+- [Claude Code](https://claude.com/claude-code): the CLI in a terminal, or the Claude Code extension
+  for VS Code. Both read the same settings, so both work.
+- [Node.js](https://nodejs.org) installed, with the `node` command on your `PATH`. Check it by
+  running `node -v` in a terminal.
+
+**Steps**
+
+1. In VS Code, open the folder of the project you'll work on with Claude.
+2. Open the command palette (`Ctrl+Shift+P`), type **Clawd: Connect to Claude Code** and press Enter.
+3. Read the confirmation and click **Connect**. You should see
+   *"Connected! Your pets will code along next time Claude works 🦀"*.
+4. **Restart Claude Code** if it was already running: hooks are loaded when a session starts.
+5. Start Claude Code **in that same folder** and ask it anything. The pets get to work as soon as
+   you send the message.
+
+You only need to do this once: the connection stays for every project and every session.
+
+**Check that it works**
+
+Every time Claude does something, the file `~/.clawd-pet/claude.json` is updated. Right after
+sending Claude a message it should look like this:
+
+```json
+{"t":1796929135606,"event":"PreToolUse","tool":"Bash","cwd":"C:\\Users\\you\\my-project"}
+```
+
+**What the command changes**
+
+It copies a small script to `~/.clawd-pet/hook.js` and adds four hooks (`UserPromptSubmit`,
+`PreToolUse`, `Notification` and `Stop`) to `~/.claude/settings.json`, each one running:
+
+```json
+{ "type": "command", "command": "node \"/home/you/.clawd-pet/hook.js\"" }
+```
+
+- Your existing settings and hooks are kept, and running the command twice adds nothing new.
+- Before the first change, a copy of your file is saved as `settings.json.clawd-pet.bak`.
+- If `settings.json` isn't valid JSON, nothing is changed and you get an error instead.
+- The hook only records **the event, the tool name and the folder**. It never stores your code or
+  your messages, prints nothing, and never blocks Claude, even if it fails.
+
+**Troubleshooting**
+
+| Problem | Fix |
+| ------- | --- |
+| *"Clawd Pet needs Node.js"* | Install Node.js, make sure `node -v` works, then restart VS Code. |
+| *"Could not read ~/.claude/settings.json"* | The file has a JSON error. Fix it (or restore it from a backup) and try again. |
+| `~/.clawd-pet/claude.json` doesn't exist | The connection didn't happen, or Claude Code wasn't restarted afterwards. |
+| The file updates but the pets don't react | Claude must run in the folder that's open in this VS Code window (or a subfolder of it). Also check that `clawdPet.claudeCode` is on. |
+| Several VS Code windows | That's fine: each window only reacts to Claude sessions in its own folder. |
+
+**Disconnecting**
+
+Run **Clawd: Disconnect from Claude Code**: it removes only the hooks it added. To pause the
+reactions without removing anything, turn off the `clawdPet.claudeCode` setting.
+
 ## Commands
 
 Open the palette (`Ctrl+Shift+P`) and type **Clawd**: Give a cookie, Throw the ball, Summon a
 companion, Play together, Special animation (selected pet), Send to sleep, Start coding, Dance,
-Wave, Dismiss a pet and Change background.
+Wave, Dismiss a pet, Change background, Connect to Claude Code and Disconnect from Claude Code.
 
 ## Settings
 
@@ -96,6 +196,7 @@ Wave, Dismiss a pet and Change background.
 | `clawdPet.speechBubbles` | Speech bubbles                                 | `true` / `false`                                 |
 | `clawdPet.reactToEditor` | React to saves, errors and typing              | `true` / `false`                                 |
 | `clawdPet.language`      | Language of the pets and menus (`auto` follows VS Code) | `auto`, `es`, `en`, `de`                |
+| `clawdPet.claudeCode`    | Code along with Claude Code (see above)        | `true` / `false`                                 |
 
 ## Ideas and bugs
 

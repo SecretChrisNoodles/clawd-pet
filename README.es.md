@@ -1,6 +1,6 @@
 # Clawd Pet 🦀
 
-🌐 **Español** · [English](README.en.md) · [Deutsch](README.de.md)
+🌐 [English](README.md) · **Español** · [Deutsch](README.de.md)
 
 **Una mascota virtual en pixel art que vive en tu VS Code.** Camina, come, duerme, baila, programa
 contigo y reacciona a lo que haces en el editor. Invítale amigos y los verás conversar, jugar,
@@ -81,6 +81,23 @@ Con dos o más mascotas, juegan entre ellas por su cuenta (o cuando pulsas 🤝)
 | Quedan 0 errores       | ¡Fiesta! Todos bailan y cantan 🎉  |
 | Escribes código        | Sacan su laptop y programan contigo |
 
+## Programa con Claude 🤖
+
+Si usas [Claude Code](https://claude.com/claude-code), las mascotas pueden programar contigo mientras
+Claude trabaja. Ejecuta **Clawd: Conectar con Claude Code** (necesitas Node.js) y listo:
+
+| Lo que hace Claude            | Lo que hacen                                                   |
+| ----------------------------- | -------------------------------------------------------------- |
+| Empieza a trabajar            | Todas sacan su laptop y programan juntas 💻                    |
+| Lee, edita o ejecuta comandos | Clawd cuenta lo que pasa y los demás le dan ánimos 💪          |
+| Te pide permiso o te espera   | Clawd te saluda para avisarte 👋                               |
+| Termina                       | ¡Celebran el trabajo en equipo! 🎉                             |
+
+El comando agrega unos hooks a `~/.claude/settings.json` (guarda una copia en
+`settings.json.clawd-pet.bak`). Solo anotan el evento, la herramienta y la carpeta en `~/.clawd-pet`;
+nunca tu código ni tus mensajes. Cada ventana de VS Code solo reacciona a su propia carpeta. Para
+quitarlos: **Clawd: Desconectar de Claude Code**.
+
 ## Comandos
 
 Abre la paleta (`Ctrl+Shift+P`) y escribe **Clawd**: dar una galleta, lanzar la pelota, invocar
@@ -97,6 +114,7 @@ despedir a una mascota y cambiar fondo.
 | `clawdPet.speechBubbles` | Globos de texto                                | `true` / `false`                                 |
 | `clawdPet.reactToEditor` | Reaccionar a guardados, errores y escritura    | `true` / `false`                                 |
 | `clawdPet.language`      | Idioma de las mascotas y menús (`auto` sigue a VS Code) | `auto`, `es`, `en`, `de`                |
+| `clawdPet.claudeCode`    | Programar junto a Claude Code (ver arriba)     | `true` / `false`                                 |
 
 ## Ideas y errores
 

@@ -25,5 +25,8 @@
   "config.speechBubbles": "Pets talk with speech bubbles.",
   "config.reactToEditor": "Pets react when you save files, errors appear or you write code.",
   "config.language.0": "Automatic (VS Code language)",
-  "config.language": "Language of the pets and menus."
+  "config.language": "Language of the pets and menus.",
+  "command.connectClaude": "Connect to Claude Code",
+  "command.disconnectClaude": "Disconnect from Claude Code",
+  "config.claudeCode": "Pets code along while Claude Code works. Run the \"Clawd: Connect to Claude Code\" command first."
 }

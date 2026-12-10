@@ -45,7 +45,9 @@
       { "command": "clawdPet.dance", "title": "%command.dance%", "category": "Clawd" },
       { "command": "clawdPet.wave", "title": "%command.wave%", "category": "Clawd" },
       { "command": "clawdPet.remove", "title": "%command.remove%", "category": "Clawd" },
-      { "command": "clawdPet.background", "title": "%command.background%", "category": "Clawd" }
+      { "command": "clawdPet.background", "title": "%command.background%", "category": "Clawd" },
+      { "command": "clawdPet.connectClaude", "title": "%command.connectClaude%", "category": "Clawd" },
+      { "command": "clawdPet.disconnectClaude", "title": "%command.disconnectClaude%", "category": "Clawd" }
     ],
     "menus": {
       "view/title": [
@@ -93,6 +95,11 @@
           "type": "boolean",
           "default": true,
           "description": "%config.reactToEditor%"
+        },
+        "clawdPet.claudeCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.claudeCode%"
         },
         "clawdPet.language": {
           "type": "string",

@@ -1,4 +1,8 @@
 const vscode = require('vscode');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { execFile } = require('child_process');
 const STRINGS = require('./strings');
 
 const STATE_KEY = 'clawdPet.state';
@@ -148,6 +152,125 @@ function countErrors() {
   return n;
 }
 
+// ---------------------------------------------------------------- Claude Code
+// Unos hooks de Claude Code (claude-hook.js) escriben en ~/.clawd-pet/claude.json qué está haciendo Claude;
+// aquí se vigila ese archivo y se avisa a las mascotas de esta ventana.
+const CLAWD_DIR = path.join(os.homedir(), '.clawd-pet');
+const HOOK_FILE = path.join(CLAWD_DIR, 'hook.js');
+const CLAUDE_SETTINGS = path.join(os.homedir(), '.claude', 'settings.json');
+const HOOK_EVENTS = ['UserPromptSubmit', 'PreToolUse', 'Notification', 'Stop'];
+const hookCommand = () => `node "${HOOK_FILE.replace(/\\/g, '/')}"`;
+const isOurHook = (h) => typeof h.command === 'string' && h.command.includes('.clawd-pet/hook.js');
+
+function readClaudeSettings() {
+  if (!fs.existsSync(CLAUDE_SETTINGS)) return {};
+  return JSON.parse(fs.readFileSync(CLAUDE_SETTINGS, 'utf8')); // si no es JSON válido, lanza y no se toca nada
+}
+
+function writeClaudeSettings(settings) {
+  fs.mkdirSync(path.dirname(CLAUDE_SETTINGS), { recursive: true });
+  const backup = CLAUDE_SETTINGS + '.clawd-pet.bak';
+  if (fs.existsSync(CLAUDE_SETTINGS) && !fs.existsSync(backup)) fs.copyFileSync(CLAUDE_SETTINGS, backup);
+  fs.writeFileSync(CLAUDE_SETTINGS, JSON.stringify(settings, null, 2) + '\n');
+}
+
+// Quita solo nuestras entradas; borra los grupos y eventos que queden vacíos por eso
+function removeOurHooks(settings) {
+  if (!settings.hooks || typeof settings.hooks !== 'object') return;
+  for (const ev of Object.keys(settings.hooks)) {
+    const groups = settings.hooks[ev];
+    if (!Array.isArray(groups)) continue;
+    settings.hooks[ev] = groups
+      .map((g) => (Array.isArray(g.hooks) && g.hooks.some(isOurHook) ? { ...g, hooks: g.hooks.filter((h) => !isOurHook(h)) } : g))
+      .filter((g) => !Array.isArray(g.hooks) || g.hooks.length);
+    if (!settings.hooks[ev].length) delete settings.hooks[ev];
+  }
+  if (!Object.keys(settings.hooks).length) delete settings.hooks;
+}
+
+const hasNode = () => new Promise((resolve) => execFile('node', ['-v'], (err) => resolve(!err)));
+
+async function connectClaude(context, onConnected) {
+  const T = t();
+  const yes = await vscode.window.showInformationMessage(T.connectConfirm, { modal: true, detail: T.connectDetail }, T.connectYes);
+  if (yes !== T.connectYes) return;
+  if (!(await hasNode())) return vscode.window.showErrorMessage(T.noNode);
+  let settings;
+  try {
+    settings = readClaudeSettings();
+  } catch {
+    return vscode.window.showErrorMessage(T.badSettings);
+  }
+  fs.mkdirSync(CLAWD_DIR, { recursive: true });
+  fs.copyFileSync(path.join(context.extensionPath, 'claude-hook.js'), HOOK_FILE);
+  removeOurHooks(settings);
+  settings.hooks = settings.hooks || {};
+  for (const ev of HOOK_EVENTS) {
+    const group = { hooks: [{ type: 'command', command: hookCommand() }] };
+    if (ev === 'PreToolUse') group.matcher = '*';
+    (settings.hooks[ev] = settings.hooks[ev] || []).push(group);
+  }
+  writeClaudeSettings(settings);
+  onConnected();
+  vscode.window.showInformationMessage(T.connected);
+}
+
+function disconnectClaude() {
+  const T = t();
+  let settings;
+  try {
+    settings = readClaudeSettings();
+  } catch {
+    return vscode.window.showErrorMessage(T.badSettings);
+  }
+  removeOurHooks(settings);
+  writeClaudeSettings(settings);
+  vscode.window.showInformationMessage(T.disconnected);
+}
+
+// ¿La carpeta donde trabaja Claude es (o está dentro de) una carpeta abierta en esta ventana?
+function inThisWindow(cwd) {
+  const folders = vscode.workspace.workspaceFolders || [];
+  if (!folders.length) return true;
+  const norm = (p) => {
+    const n = path.resolve(p).replace(/[\\/]+$/, '');
+    return process.platform === 'win32' ? n.toLowerCase() : n;
+  };
+  const c = norm(cwd);
+  return folders.some((f) => {
+    const w = norm(f.uri.fsPath);
+    return c === w || c.startsWith(w + path.sep) || w.startsWith(c + path.sep);
+  });
+}
+
+function watchClaude(onEvent) {
+  let watcher = null;
+  let timer = null;
+  let lastT = 0;
+  const read = () => {
+    try {
+      const st = JSON.parse(fs.readFileSync(path.join(CLAWD_DIR, 'claude.json'), 'utf8'));
+      if (st.t <= lastT || Date.now() - st.t > 15000) return;
+      lastT = st.t;
+      if (st.cwd && !inThisWindow(st.cwd)) return;
+      onEvent({ event: st.event, tool: st.tool });
+    } catch {}
+  };
+  const start = () => {
+    if (watcher || !fs.existsSync(CLAWD_DIR)) return;
+    try {
+      watcher = fs.watch(CLAWD_DIR, (type, name) => {
+        if (name && name !== 'claude.json') return;
+        clearTimeout(timer);
+        timer = setTimeout(read, 50);
+      });
+      watcher.on('error', () => {});
+    } catch {}
+  };
+  start();
+  return { start, dispose: () => { clearTimeout(timer); if (watcher) watcher.close(); } };
+}
+
 function activate(context) {
   const provider = new ClawdViewProvider(context);
 
@@ -283,6 +406,17 @@ function activate(context) {
     }),
 
     { dispose: () => clearTimeout(diagTimer) }
+  );
+
+  // Claude Code: las mascotas programan con Claude mientras trabaja
+  const claudeWatch = watchClaude((msg) => {
+    const on = vscode.workspace.getConfiguration('clawdPet').get('claudeCode', true);
+    if (on && provider.view && provider.ready) provider.view.webview.postMessage({ type: 'claude', ...msg });
+  });
+  context.subscriptions.push(
+    claudeWatch,
+    vscode.commands.registerCommand('clawdPet.connectClaude', () => connectClaude(context, claudeWatch.start)),
+    vscode.commands.registerCommand('clawdPet.disconnectClaude', disconnectClaude)
   );
 }
 

@@ -1,6 +1,6 @@
 # Clawd Pet 🦀
 
-🌐 [Español](README.md) · [English](README.en.md) · **Deutsch**
+🌐 [English](README.md) · [Español](README.es.md) · **Deutsch**
 
 **Ein virtuelles Pixel-Art-Haustier, das in deinem VS Code wohnt.** Es läuft herum, isst, schläft, tanzt,
 programmiert mit dir und reagiert auf das, was du im Editor machst. Lade Freunde ein und sieh zu, wie sie
@@ -82,6 +82,23 @@ Mit zwei oder mehr Haustieren spielen sie von selbst miteinander (oder wenn du �
 | 0 Fehler übrig             | Party! Alle tanzen und singen 🎉     |
 | Du schreibst Code          | Sie holen ihren Laptop raus und coden mit |
 
+## Programmieren mit Claude 🤖
+
+Wenn du [Claude Code](https://claude.com/claude-code) nutzt, programmieren deine Haustiere mit,
+während Claude arbeitet. Führe **Clawd: Mit Claude Code verbinden** aus (Node.js nötig) – fertig:
+
+| Was Claude macht                      | Was sie machen                                           |
+| ------------------------------------- | -------------------------------------------------------- |
+| Legt los                              | Alle holen ihren Laptop raus und programmieren mit 💻    |
+| Liest, bearbeitet, führt Befehle aus  | Clawd erzählt, was passiert, die anderen feuern an 💪    |
+| Fragt um Erlaubnis oder wartet        | Clawd winkt dir zu 👋                                    |
+| Ist fertig                            | Sie feiern die Teamarbeit! 🎉                            |
+
+Der Befehl fügt ein paar Hooks zu `~/.claude/settings.json` hinzu (eine Kopie wird als
+`settings.json.clawd-pet.bak` gespeichert). Sie notieren nur Ereignis, Werkzeug und Ordner in
+`~/.clawd-pet` – niemals deinen Code oder deine Nachrichten. Jedes VS-Code-Fenster reagiert nur auf
+seinen eigenen Ordner. Entfernen: **Clawd: Von Claude Code trennen**.
+
 ## Befehle
 
 Öffne die Befehlspalette (`Ctrl+Shift+P`) und tippe **Clawd**: Keks geben, Ball werfen, Begleiter
@@ -98,6 +115,7 @@ Tanzen, Winken, Haustier verabschieden und Hintergrund ändern.
 | `clawdPet.speechBubbles` | Sprechblasen                                   | `true` / `false`                                 |
 | `clawdPet.reactToEditor` | Auf Speichern, Fehler und Tippen reagieren     | `true` / `false`                                 |
 | `clawdPet.language`      | Sprache der Haustiere und Menüs (`auto` folgt VS Code) | `auto`, `es`, `en`, `de`                 |
+| `clawdPet.claudeCode`    | Mit Claude Code programmieren (siehe oben)     | `true` / `false`                                 |
 
 ## Ideen und Bugs
 

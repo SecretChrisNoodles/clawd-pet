@@ -55,6 +55,16 @@
     experimentSuccess: ['Fascinating! 🧪', 'Excellent data!', 'Kukuku... success!'],
     needFriend: ['Invite a friend with ➕'],
     busy: ["They're busy..."],
+    claudeStart: ['Claude got to work! 💻', "Let's code with Claude!", "Let's go, team! 🦀"],
+    claude_read: ['Reading the code... 📖', 'Hmm, interesting...', 'Checking files 🔍'],
+    claude_edit: ['Editing! ✏️', 'Changing a few lines...', 'Refactor in progress 🛠️'],
+    claude_bash: ['Running commands ⌨️', 'Will the tests pass? 🤞', 'npm run... something'],
+    claude_web: ['Searching the web 🌐', 'Researching... 🔎'],
+    claude_agent: ['Backup! I called a subagent 🤖', 'Delegating tasks...'],
+    claudeWork: ['Working... 💻', 'Thinking... 🤔'],
+    claudeHelp: ['You got this, Clawd! 💪', 'Need a hand?', "I'll check the tests ✅", 'Pair programming~ 👥', 'Nice code!', "I'll get you coffee ☕"],
+    claudeNeedsYou: ["You're needed! 👋", 'Claude is waiting for you 🙋', 'Psst! Check the terminal'],
+    claudeDone: ['Done! ✅', 'Claude finished! 🎉', 'Great teamwork! 🙌'],
   },
 
   special: {

@@ -25,5 +25,8 @@
   "config.speechBubbles": "Clawd habla con globos de texto.",
   "config.reactToEditor": "Clawd reacciona cuando guardas archivos, aparecen errores o escribes código.",
   "config.language.0": "Automático (idioma de VS Code)",
-  "config.language": "Idioma de las mascotas y de los menús."
+  "config.language": "Idioma de las mascotas y de los menús.",
+  "command.connectClaude": "Conectar con Claude Code",
+  "command.disconnectClaude": "Desconectar de Claude Code",
+  "config.claudeCode": "Las mascotas programan contigo mientras Claude Code trabaja. Requiere ejecutar antes el comando \"Clawd: Conectar con Claude Code\"."
 }
