@@ -1,5 +1,7 @@
 # Clawd Pet 🦀
 
+🌐 **Español** · [English](README.en.md) · [Deutsch](README.de.md)
+
 **Una mascota virtual en pixel art que vive en tu VS Code.** Camina, come, duerme, baila, programa
 contigo y reacciona a lo que haces en el editor. Invítale amigos y los verás conversar, jugar,
 cantar... y repartir uno que otro dropkick.
@@ -52,6 +54,7 @@ una mascota para seleccionarla (su nombre sale arriba) y pulsa ✨.
 | 📖 **Kotonoha Katsura**     | 🍱 bento       | Se sonroja e intenta confesarse... y se arrepiente 😳    |
 | ⛵ **Sekai Saionji**        | 🥪 sándwiches  | Señala un barquito que pasa: "Nice boat."                |
 | 🔵 **Rei Ayanami**          | 🍜 ramen sin carne | Despliega su **AT Field** 🔶                         |
+| 🐱 **Neko-Arc**             | 🐟 pescado     | Gira como loca riendo "¡Nyahahaha!" 🌀                   |
 | 🔴 **Asuka Langley Soryu**  | 🌭 Wurst       | "¡¿Anta baka?!" 💢 ...y los jueves, **¡feliz jueves!** 🎉 |
 
 ## Juntos es mejor
@@ -93,6 +96,7 @@ despedir a una mascota y cambiar fondo.
 | `clawdPet.showToolbar`   | Mostrar la barra de estado y botones           | `true` / `false`                                 |
 | `clawdPet.speechBubbles` | Globos de texto                                | `true` / `false`                                 |
 | `clawdPet.reactToEditor` | Reaccionar a guardados, errores y escritura    | `true` / `false`                                 |
+| `clawdPet.language`      | Idioma de las mascotas y menús (`auto` sigue a VS Code) | `auto`, `es`, `en`, `de`                |
 
 ## Ideas y errores
 
@@ -104,11 +108,11 @@ despedir a una mascota y cambiar fondo.
 Hecho con cariño por ChrisNoodles y amigos. Todos los sprites son fan art propio en pixel art.
 
 Proyecto de fans no oficial, sin fines de lucro, sin relación con Anthropic, Crypton Future Media,
-TWINDRILL, Cygames, Kadokawa, Nintendo, Game Freak, The Pokémon Company, MAGES., Nitroplus, Overflow ni khara. Clawd y Claude pertenecen a
+TWINDRILL, Cygames, Kadokawa, Nintendo, Game Freak, The Pokémon Company, MAGES., Nitroplus, Overflow, khara ni TYPE-MOON. Clawd y Claude pertenecen a
 Anthropic; Hatsune Miku a Crypton Future Media; Kasane Teto a TWINDRILL; Defoko (Uta Utane) a UTAU;
 Gold Ship y Agnes Tachyon (Uma Musume Pretty Derby) a Cygames; Megumin (KonoSuba) a Kadokawa; Mudkip
 (Pokémon) a Nintendo, Game Freak y The Pokémon Company; Kurisu Makise y Mayuri Shiina (Steins;Gate) a
-MAGES. y Nitroplus; Kotonoha Katsura y Sekai Saionji (School Days) a Overflow; Rei Ayanami y Asuka Langley Soryu (Evangelion) a khara. Si eres titular de alguno de estos derechos y
+MAGES. y Nitroplus; Kotonoha Katsura y Sekai Saionji (School Days) a Overflow; Rei Ayanami y Asuka Langley Soryu (Evangelion) a khara; Neko-Arc (Melty Blood) a TYPE-MOON. Si eres titular de alguno de estos derechos y
 quieres que se retire un personaje, abre un issue y lo atenderemos.
 
 El código está bajo licencia [MIT](LICENSE).

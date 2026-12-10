@@ -1,4 +1,5 @@
 const vscode = require('vscode');
+const STRINGS = require('./strings');
 
 const STATE_KEY = 'clawdPet.state';
 
@@ -59,9 +60,12 @@ class ClawdViewProvider {
   getHtml(webview, mediaUri) {
     const nonce = makeNonce();
     const script = webview.asWebviewUri(vscode.Uri.joinPath(mediaUri, 'pet.js'));
+    const langs = Object.keys(STRINGS)
+      .map((l) => `<script nonce="${nonce}" src="${webview.asWebviewUri(vscode.Uri.joinPath(mediaUri, 'lang', l + '.js'))}"></script>`)
+      .join('\n  ');
     const style = webview.asWebviewUri(vscode.Uri.joinPath(mediaUri, 'pet.css'));
     return `<!DOCTYPE html>
-<html lang="es">
+<html lang="${lang()}">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; img-src ${webview.cspSource} data:; script-src 'nonce-${nonce}';">
@@ -73,24 +77,33 @@ class ClawdViewProvider {
   <div id="hud">
     <div id="stats"></div>
     <div id="toolbar">
-      <button data-action="feed" title="Dar una galleta">🍪</button>
-      <button data-action="play" title="Lanzar la pelota (o haz clic en el suelo)">⚽</button>
-      <button data-action="sleep" title="Dormir">💤</button>
-      <button data-action="code" title="Programar">💻</button>
-      <button data-action="dance" title="Bailar">🎵</button>
-      <button data-action="wave" title="Saludar">👋</button>
-      <button data-action="special" title="Animación especial de la mascota seleccionada (haz clic en una para elegirla)">✨</button>
-      <button data-action="social" title="Jugar juntos">🤝</button>
-      <button data-action="spawn" title="Invocar un compañero">➕</button>
-      <button data-action="remove" title="Despedir a una mascota">🗑️</button>
+      <button data-action="feed">🍪</button>
+      <button data-action="play">⚽</button>
+      <button data-action="sleep">💤</button>
+      <button data-action="code">💻</button>
+      <button data-action="dance">🎵</button>
+      <button data-action="wave">👋</button>
+      <button data-action="special">✨</button>
+      <button data-action="social">🤝</button>
+      <button data-action="spawn">➕</button>
+      <button data-action="remove">🗑️</button>
     </div>
   </div>
   <canvas id="stage"></canvas>
+  ${langs}
   <script nonce="${nonce}" src="${script}"></script>
 </body>
 </html>`;
   }
 }
+
+// Idioma elegido; 'auto' sigue al de VS Code y, si no lo tenemos, usa inglés
+function lang() {
+  const l = vscode.workspace.getConfiguration('clawdPet').get('language', 'auto');
+  const code = l === 'auto' ? vscode.env.language.slice(0, 2) : l;
+  return STRINGS[code] ? code : 'en';
+}
+const t = () => STRINGS[lang()];
 
 function readConfig() {
   const c = vscode.workspace.getConfiguration('clawdPet');
@@ -99,23 +112,24 @@ function readConfig() {
     background: c.get('background', 'none'),
     showToolbar: c.get('showToolbar', true),
     speechBubbles: c.get('speechBubbles', true),
+    language: lang(),
   };
 }
 
-const SPECIES_ICONS = { clawd: '🦀', miku: '🎤', teto: '🥖', goldship: '⚓', tachyon: '🧪', defoko: '🍙', megumin: '💥', mudkip: '💧', kurisu: '🧠', mayuri: '🍗', kotonoha: '📖', sekai: '⛵', rei: '🔵', asuka: '🔴' };
+const SPECIES_ICONS = { clawd: '🦀', miku: '🎤', teto: '🥖', goldship: '⚓', tachyon: '🧪', defoko: '🍙', megumin: '💥', mudkip: '💧', kurisu: '🧠', mayuri: '🍗', kotonoha: '📖', sekai: '⛵', rei: '🔵', asuka: '🔴', nekoarc: '🐱' };
 
 async function pickPetToRemove(pets, selectedId) {
   if (!pets.length) {
-    vscode.window.showInformationMessage('No hay mascotas. Invoca una con ➕');
+    vscode.window.showInformationMessage(t().noPets);
     return null;
   }
   const items = pets.map((p) => ({
     label: `${SPECIES_ICONS[p.species] || '🐾'} ${p.name}`,
-    description: p.id === selectedId ? 'seleccionada' : '',
+    description: p.id === selectedId ? t().selected : '',
     id: p.id,
   }));
-  if (pets.length > 1) items.push({ label: '🗑️ Despedir a todas', id: 'all' });
-  const pick = await vscode.window.showQuickPick(items, { placeHolder: '¿A qué mascota quieres despedir?' });
+  if (pets.length > 1) items.push({ label: `🗑️ ${t().removeAll}`, id: 'all' });
+  const pick = await vscode.window.showQuickPick(items, { placeHolder: t().whichRemove });
   return pick ? pick.id : null;
 }
 
@@ -162,58 +176,61 @@ function activate(context) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand('clawdPet.spawn', async () => {
+      const T = t();
       const characters = [
-        { label: '🦀 Clawd', description: 'la mascota de Claude Code', value: 'clawd' },
-        { label: '🎤 Hatsune Miku', description: 'canta y gira su puerro', value: 'miku' },
-        { label: '🥖 Kasane Teto', description: 'canta y come baguette', value: 'teto' },
-        { label: '⚓ Gold Ship', description: 'corre, vende yakisoba y reparte dropkicks', value: 'goldship', name: 'Gold Ship' },
-        { label: '🧪 Agnes Tachyon', description: 'prepara pócimas y experimenta con los demás', value: 'tachyon', name: 'Tachyon' },
-        { label: '🍙 Defoko (Uta Utane)', description: 'la voz por defecto de UTAU: canta "あ"', value: 'defoko', name: 'Defoko' },
-        { label: '💥 Megumin', description: 'archimaga carmesí: ¡EXPLOSIÓN!', value: 'megumin', name: 'Megumin' },
-        { label: '💧 Mudkip', description: 'pokémon de agua: ¡Pistola Agua!', value: 'mudkip', name: 'Mudkip' },
-        { label: '🧠 Kurisu Makise', description: 'neurocientífica de Steins;Gate (¡no la llames Christina!)', value: 'kurisu', name: 'Kurisu' },
-        { label: '🍗 Mayuri Shiina', description: 'Steins;Gate: Tuturu~ ♪ y su Upa', value: 'mayuri', name: 'Mayuri' },
-        { label: '📖 Kotonoha Katsura', description: 'School Days: tímida, trae bento para dos', value: 'kotonoha', name: 'Kotonoha' },
-        { label: '⛵ Sekai Saionji', description: 'School Days: alegre... Nice boat.', value: 'sekai', name: 'Sekai' },
-        { label: '🔵 Rei Ayanami', description: 'Evangelion: callada... y despliega su AT Field', value: 'rei', name: 'Rei' },
-        { label: '🔴 Asuka Langley', description: 'Evangelion: ¡¿Anta baka?! (y los jueves, ¡feliz jueves!)', value: 'asuka', name: 'Asuka' },
+        { label: '🦀 Clawd', description: T.chars.clawd, value: 'clawd' },
+        { label: '🎤 Hatsune Miku', description: T.chars.miku, value: 'miku' },
+        { label: '🥖 Kasane Teto', description: T.chars.teto, value: 'teto' },
+        { label: '⚓ Gold Ship', description: T.chars.goldship, value: 'goldship', name: 'Gold Ship' },
+        { label: '🧪 Agnes Tachyon', description: T.chars.tachyon, value: 'tachyon', name: 'Tachyon' },
+        { label: '🍙 Defoko (Uta Utane)', description: T.chars.defoko, value: 'defoko', name: 'Defoko' },
+        { label: '💥 Megumin', description: T.chars.megumin, value: 'megumin', name: 'Megumin' },
+        { label: '💧 Mudkip', description: T.chars.mudkip, value: 'mudkip', name: 'Mudkip' },
+        { label: '🧠 Kurisu Makise', description: T.chars.kurisu, value: 'kurisu', name: 'Kurisu' },
+        { label: '🍗 Mayuri Shiina', description: T.chars.mayuri, value: 'mayuri', name: 'Mayuri' },
+        { label: '📖 Kotonoha Katsura', description: T.chars.kotonoha, value: 'kotonoha', name: 'Kotonoha' },
+        { label: '⛵ Sekai Saionji', description: T.chars.sekai, value: 'sekai', name: 'Sekai' },
+        { label: '🔵 Rei Ayanami', description: T.chars.rei, value: 'rei', name: 'Rei' },
+        { label: '🔴 Asuka Langley', description: T.chars.asuka, value: 'asuka', name: 'Asuka' },
+        { label: '🐱 Neko-Arc', description: T.chars.nekoarc, value: 'nekoarc', name: 'Neko-Arc' },
       ];
-      const character = await vscode.window.showQuickPick(characters, { placeHolder: '¿A quién quieres invocar?' });
+      const character = await vscode.window.showQuickPick(characters, { placeHolder: T.who });
       if (!character) return;
       if (character.value !== 'clawd') {
         const placeHolder = character.name || (character.value === 'miku' ? 'Miku' : 'Teto');
-        const name = await vscode.window.showInputBox({ prompt: 'Nombre (opcional)', placeHolder });
+        const name = await vscode.window.showInputBox({ prompt: T.nameOptional, placeHolder });
         if (name === undefined) return;
         await sendAction('spawn', { species: character.value, name: name.trim() || undefined })();
         return;
       }
 
       const colors = [
-        { label: '🟠 Naranja', description: 'el clásico', value: 'orange' },
-        { label: '🔵 Azul', value: 'blue' },
-        { label: '🟢 Verde', value: 'green' },
-        { label: '🩷 Rosa', value: 'pink' },
-        { label: '🟣 Morado', value: 'purple' },
-        { label: '🟡 Dorado', value: 'gold' },
-        { label: '⚪ Fantasma', value: 'ghost' },
-        { label: '⚫ Negro', description: 'ojos amarillos', value: 'black' },
+        { label: `🟠 ${T.colors.orange}`, description: T.colors.orangeNote, value: 'orange' },
+        { label: `🔵 ${T.colors.blue}`, value: 'blue' },
+        { label: `🟢 ${T.colors.green}`, value: 'green' },
+        { label: `🩷 ${T.colors.pink}`, value: 'pink' },
+        { label: `🟣 ${T.colors.purple}`, value: 'purple' },
+        { label: `🟡 ${T.colors.gold}`, value: 'gold' },
+        { label: `⚪ ${T.colors.ghost}`, value: 'ghost' },
+        { label: `⚫ ${T.colors.black}`, description: T.colors.blackNote, value: 'black' },
       ];
-      const color = await vscode.window.showQuickPick(colors, { placeHolder: 'Elige el color de tu nuevo Clawd' });
+      const color = await vscode.window.showQuickPick(colors, { placeHolder: T.pickColor });
       if (!color) return;
-      const name = await vscode.window.showInputBox({ prompt: 'Nombre del nuevo Clawd (opcional)', placeHolder: 'Clawd' });
+      const name = await vscode.window.showInputBox({ prompt: T.clawdName, placeHolder: 'Clawd' });
       if (name === undefined) return;
       await sendAction('spawn', { species: 'clawd', color: color.value, name: name.trim() || undefined })();
     }),
 
     vscode.commands.registerCommand('clawdPet.background', async () => {
+      const B = t().backgrounds;
       const options = [
-        { label: 'Sin fondo', value: 'none' },
-        { label: '🌙 Noche estrellada', value: 'night' },
-        { label: '🏖️ Playa', value: 'beach' },
-        { label: '🌿 Pradera', value: 'grass' },
-        { label: '⌨️ Terminal', value: 'terminal' },
+        { label: B.none, value: 'none' },
+        { label: `🌙 ${B.night}`, value: 'night' },
+        { label: `🏖️ ${B.beach}`, value: 'beach' },
+        { label: `🌿 ${B.grass}`, value: 'grass' },
+        { label: `⌨️ ${B.terminal}`, value: 'terminal' },
       ];
-      const pick = await vscode.window.showQuickPick(options, { placeHolder: 'Elige un fondo para Clawd' });
+      const pick = await vscode.window.showQuickPick(options, { placeHolder: t().pickBackground });
       if (pick) {
         await vscode.workspace
           .getConfiguration('clawdPet')

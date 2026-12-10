@@ -1,8 +1,8 @@
 {
   "name": "clawd-pet",
   "displayName": "Clawd Pet",
-  "description": "Una mascota virtual inspirada en Clawd, la mascota de Claude Code, que vive en tu VS Code.",
-  "version": "0.2.0",
+  "description": "%description%",
+  "version": "0.3.0",
   "publisher": "ChrisNoodles",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -35,17 +35,17 @@
       ]
     },
     "commands": [
-      { "command": "clawdPet.feed", "title": "Dar una galleta", "category": "Clawd", "icon": "$(gift)" },
-      { "command": "clawdPet.play", "title": "Lanzar la pelota", "category": "Clawd", "icon": "$(play-circle)" },
-      { "command": "clawdPet.spawn", "title": "Invocar compañero", "category": "Clawd", "icon": "$(add)" },
-      { "command": "clawdPet.social", "title": "Jugar juntos", "category": "Clawd", "icon": "$(heart)" },
-      { "command": "clawdPet.special", "title": "Animación especial (mascota seleccionada)", "category": "Clawd", "icon": "$(sparkle)" },
-      { "command": "clawdPet.sleep", "title": "Mandar a dormir", "category": "Clawd" },
-      { "command": "clawdPet.code", "title": "Ponerse a programar", "category": "Clawd" },
-      { "command": "clawdPet.dance", "title": "Bailar", "category": "Clawd" },
-      { "command": "clawdPet.wave", "title": "Saludar", "category": "Clawd" },
-      { "command": "clawdPet.remove", "title": "Despedir a una mascota", "category": "Clawd" },
-      { "command": "clawdPet.background", "title": "Cambiar fondo", "category": "Clawd" }
+      { "command": "clawdPet.feed", "title": "%command.feed%", "category": "Clawd", "icon": "$(gift)" },
+      { "command": "clawdPet.play", "title": "%command.play%", "category": "Clawd", "icon": "$(play-circle)" },
+      { "command": "clawdPet.spawn", "title": "%command.spawn%", "category": "Clawd", "icon": "$(add)" },
+      { "command": "clawdPet.social", "title": "%command.social%", "category": "Clawd", "icon": "$(heart)" },
+      { "command": "clawdPet.special", "title": "%command.special%", "category": "Clawd", "icon": "$(sparkle)" },
+      { "command": "clawdPet.sleep", "title": "%command.sleep%", "category": "Clawd" },
+      { "command": "clawdPet.code", "title": "%command.code%", "category": "Clawd" },
+      { "command": "clawdPet.dance", "title": "%command.dance%", "category": "Clawd" },
+      { "command": "clawdPet.wave", "title": "%command.wave%", "category": "Clawd" },
+      { "command": "clawdPet.remove", "title": "%command.remove%", "category": "Clawd" },
+      { "command": "clawdPet.background", "title": "%command.background%", "category": "Clawd" }
     ],
     "menus": {
       "view/title": [
@@ -68,31 +68,38 @@
         "clawdPet.size": {
           "type": "string",
           "enum": ["small", "medium", "large"],
-          "enumDescriptions": ["Pequeño", "Mediano", "Grande"],
+          "enumDescriptions": ["%config.size.0%", "%config.size.1%", "%config.size.2%"],
           "default": "medium",
-          "description": "Tamaño de los Clawds."
+          "description": "%config.size%"
         },
         "clawdPet.background": {
           "type": "string",
           "enum": ["none", "night", "beach", "grass", "terminal"],
-          "enumDescriptions": ["Sin fondo (usa el tema de VS Code)", "Noche estrellada", "Playa", "Pradera", "Terminal"],
+          "enumDescriptions": ["%config.background.0%", "%config.background.1%", "%config.background.2%", "%config.background.3%", "%config.background.4%"],
           "default": "none",
-          "description": "Fondo de la ventana de Clawd."
+          "description": "%config.background%"
         },
         "clawdPet.showToolbar": {
           "type": "boolean",
           "default": true,
-          "description": "Mostrar la barra de estado y botones dentro de la ventana."
+          "description": "%config.showToolbar%"
         },
         "clawdPet.speechBubbles": {
           "type": "boolean",
           "default": true,
-          "description": "Clawd habla con globos de texto."
+          "description": "%config.speechBubbles%"
         },
         "clawdPet.reactToEditor": {
           "type": "boolean",
           "default": true,
-          "description": "Clawd reacciona cuando guardas archivos, aparecen errores o escribes código."
+          "description": "%config.reactToEditor%"
+        },
+        "clawdPet.language": {
+          "type": "string",
+          "enum": ["auto", "es", "en", "de"],
+          "enumDescriptions": ["%config.language.0%", "Español", "English", "Deutsch"],
+          "default": "auto",
+          "description": "%config.language%"
         }
       }
     }

@@ -9,10 +9,10 @@ $out = Join-Path $root "$($pkg.name)-$($pkg.version).vsix"
 $stage = Join-Path ([IO.Path]::GetTempPath()) "vsix-$([guid]::NewGuid())"
 
 New-Item -ItemType Directory -Force (Join-Path $stage 'extension\media') | Out-Null
-foreach ($f in 'package.json', 'extension.js', 'README.md') {
+foreach ($f in 'package.json', 'package.nls.json', 'package.nls.es.json', 'package.nls.de.json', 'extension.js', 'strings.js', 'README.md') {
   Copy-Item -LiteralPath (Join-Path $root $f) -Destination (Join-Path $stage 'extension')
 }
-Copy-Item (Join-Path $root 'media\*') -Destination (Join-Path $stage 'extension\media')
+Copy-Item (Join-Path $root 'media\*') -Destination (Join-Path $stage 'extension\media') -Recurse
 
 $manifest = @"
 <?xml version="1.0" encoding="utf-8"?>

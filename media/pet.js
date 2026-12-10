@@ -144,6 +144,15 @@
         leg: '#D6303B', boot: '#D6303B', tight: true, clips: '#D6303B', clipsTop: true,
       },
     },
+    // Melty Blood: gata cabezona con boca "ω"; su solo es girar como loca
+    nekoarc: {
+      w: 16, h: 19, legs: 2, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawNekoArc, name: 'Neko-Arc',
+      food: 'fish', solo: 'nyaspin',
+      look: {
+        hair: '#F5C38A', hairDark: '#D9A066', earIn: '#F2A8B8', skin: '#FFF4EC', sweater: '#F7F7FA',
+        sweaterShade: '#DCDCE4', skirt: '#6A2D5E', leg: '#1E1E1E',
+      },
+    },
     sekai: {
       w: 18, h: 19, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Sekai',
       food: 'sandwich', tails: 'bob', ahoge: true, solo: 'niceboat',
@@ -154,435 +163,24 @@
     },
   };
 
-  const PHRASES = {
-    idle: [
-      "You're absolutely right!", '¿Refactorizamos algo?', 'Leyendo el README...', '¿Un café? ☕',
-      'Pensando... 🤔', '*clic clic clic*', '¡Todo compila! 🎉', 'Hola 👋', 'git commit -m "magia"',
-      '¿Y si agregamos tests?', 'Mmm, buen código', 'Puedo ayudarte con eso',
-    ],
-    hungry: ['Tengo hambre... 🍪', '¿Hay galletas?', 'Necesito tokens... digo, comida'],
-    tired: ['Qué sueño... 😴', 'Necesito una siesta', '*bosteza*'],
-    sad: ['¿Jugamos? ⚽', 'Me siento solito...', 'Acaríciame 🥺'],
-    pet: ['¡Jeje! 💕', '¡Me encanta!', '♥', '¡Otra vez!', '*feliz*'],
-    save: ['¡Guardado! 💾', 'Ctrl+S, mi favorito', '¡Bien hecho!', '✨ Nice ✨'],
-    error: ['Hmm... ¿un bug? 🐛', 'Algo se rompió...', 'Veamos ese error 🔍', 'Rojo... 😬'],
-    fixed: ['¡Bug aplastado! ✨', '¡Sin errores! 🎉', '¡Lo logramos!'],
-    typing: ['¡Te ayudo!', 'Programemos juntos', 'Yo también 💻'],
-    codeDone: ['¡Listo! Tests en verde ✅', 'Push a producción 🚀', 'Refactor completo', 'LGTM 👍', '¡Funciona en mi máquina!'],
-    yum: ['¡Ñam ñam! 😋', '¡Delicioso!', 'Más galletas, porfa'],
-    wake: ['¡Como nuevo! ☀️', '¡A programar!', '*se estira*'],
-    grumpy: ['5 minutitos más...', 'Zzz... ¿eh?'],
-    ball: ['¡Gol! ⚽', '¡Wiii!', '¡Otra vez!'],
-    thrown: ['¡Uf!', '¡Wiii!', 'Mareado... 💫'],
-    hello: ['¡Hola! 👋', '¡Hey!', '¡Hola, humano!'],
-    hug: ['¡Abracito! 🤗'],
-    sing: ['♪ La la la~'],
-    concert: ['¡Concierto! 🎤'],
-  };
-
-  const SPECIAL = {
-    clawd: { hug: ['¡Abrazo de cangrejo! 🦀', '¡Abracito! 🤗'] },
-    miku: {
-      idle: ['Miku Miku ni shite ageru ♪', '¿Cantamos? 🎤', '¡Puerros! 🥬', '39 ♪ ¡Gracias!', 'Ievan Polkka~ 🎶', 'Mi voz es 100% digital'],
-      hungry: ['Quiero un puerro... 🥬', '¿Hay puerros?'],
-      yum: ['¡Puerro delicioso! 🥬', '¡Ñam! ♪'],
-      hello: ['¡Hola! Soy Miku ♪', '¡Hatsune Miku, presente! 🎤'],
-      sing: ['♪ La la la~', '¡Escuchen esto! 🎤', 'Ievan Polkka~ 🥬'],
-      concert: ['¡Todos a bailar! 🎶', '¡Concierto sorpresa! 🎤'],
-      hug: ['¡Abrazo! 💙'],
-    },
-    teto: {
-      idle: ['¡Kasane Teto, 31 años! ✌️', '¿Pan francés? 🥖', 'Mis taladros giran 🌀', 'Teto Territory~', 'Soy una quimera, ¿sabías?', '¡No soy una broma de abril!'],
-      hungry: ['¿Y mi pan? 🥖', 'Quiero baguette...'],
-      yum: ['¡Baguette! 🥖', '¡Pan del bueno!'],
-      hello: ['¡Teto aquí! ✌️', '¡Hola! Soy Kasane Teto'],
-      sing: ['♪ Teto Territory~', '¡Mi turno! 🎤'],
-      concert: ['¡Show de Teto! 🎤', '¡Al escenario!'],
-      hug: ['¡Abrazo! ❤️'],
-    },
-    goldship: {
-      idle: ['¡Golshi-chan ha llegado! ⚓', '¿Quieres yakisoba? 🍜', '¿Sabías que soy un barco? ⛴️', 'Hoy me siento como un submarino', 'Estoy pensando en nada. Literalmente.', '¿Alguien quiere un dropkick? 🦵'],
-      hungry: ['¿Y mi yakisoba? 🍜', 'Golshi tiene hambre...'],
-      yum: ['¡Yakisoba de la buena! 🍜', '¡Sabe a victoria!'],
-      hello: ['¡Golshi-chan ha llegado! ⚓', '¡Yo! Soy Gold Ship'],
-      sing: ['♪ Umapyoi~ Umapyoi~', '¡Winning Live! 🎤'],
-      concert: ['¡Winning Live de Golshi! 🎤', '¡Todos a mi barco! ⚓'],
-      hug: ['¡Abrazo... y luego dropkick! 😏'],
-      zoom: ['¡Golshi pasa~! 💨', '¡Turbo! 💨', '¡No me alcanzan!'],
-    },
-    tachyon: {
-      idle: ['¿Te interesa un experimento? 🧪', 'Kukuku...', 'Más azúcar en mi té ☕', 'La velocidad... ¡el límite!', 'Necesito un conejillo de indias', 'Mis datos son perfectos 📋'],
-      hungry: ['Necesito glucosa... 🥕', '¿Hay té con diez de azúcar?'],
-      yum: ['¡Zanahoria! Nutrientes óptimos 🥕', '¡Ñam! Kukuku'],
-      hello: ['¡Agnes Tachyon, a tu servicio! 🧪', 'Hola, conejillo... digo, amigo'],
-      sing: ['♪ Umapyoi~', 'Prueba de cuerdas vocales 🎤'],
-      concert: ['Experimento musical, ¡comienza! 🎤'],
-      hug: ['Esto es... por la ciencia 💚'],
-      brew: ['Veamos esta fórmula... 🧪', 'Un poquito más de esto...', 'Kukuku...'],
-      eureka: ['¡Eureka! ✨', '¡Fascinante!', '¡Datos excelentes!'],
-      fail: ['*¡puf!* 💥', 'Cof cof... casi', 'Resultado... interesante'],
-    },
-    defoko: {
-      idle: ['あ', 'Soy la voz por defecto de UTAU', 'あ あ あ~ ♪', '¿Quién tocó mi oto.ini?', 'Probando, probando... あ', 'Uta Utane, presente'],
-      hungry: ['¿Hay onigiri? 🍙', 'あ... hambre...'],
-      yum: ['¡Onigiri! 🍙', '¡Ñam! あ~'],
-      hello: ['¡Hola! Soy Defoko', 'あ! ¡Uta Utane aquí!'],
-      sing: ['あ~ あ~ あ~ ♪', '¡Voz por defecto, activada! 🎤'],
-      concert: ['¡Concierto UTAU! 🎤', 'あ あ あ~ ¡a bailar!'],
-      hug: ['¡Abrazo! 💜'],
-    },
-    megumin: {
-      idle: [
-        '¡Mi nombre es Megumin!', 'Archimaga de los Demonios Carmesí 🔥', 'Solo sé un hechizo... ¡el mejor!',
-        '¿Una explosión? ¿Ahora? ¿Sí? 💥', 'Una explosión al día...', '¿Dónde se metió Chomusuke? 🐈‍⬛',
-        'La magia de explosión es arte', '¡No soy una niña!',
-      ],
-      hungry: ['Tengo hambre... ¿me invitas?', 'Los magos también comen 🥺', 'Sin comida no hay explosión'],
-      tired: ['Sin maná... 😵', 'Necesito descansar para explotar mañana'],
-      yum: ['¡Maná recargado! ✨', '¡Lista para otra explosión! 💥'],
-      hello: ['¡Mi nombre es Megumin! 💥', '¡Archimaga carmesí, presente! 🔥'],
-      pet: ['¡N-no me trates como niña! 😳', '...bueno, un poquito más', '¡Jeje! 💕'],
-      hug: ['¡Abrazo carmesí! ❤️'],
-      chant: [
-        'Oscuridad más negra que la noche...', 'Que el poder carmesí despierte...',
-        'Fuego ancestral, responde a mi llamado...',
-      ],
-      drained: ['...no me queda maná 😵', '¿Alguien me carga? 🥺', 'No puedo moverme...'],
-      recovered: ['¡Valió la pena! 💥', '¡Qué explosión tan perfecta!', '¿Le pongo nota? ¡100 puntos!'],
-    },
-    mudkip: {
-      idle: [
-        '¡Mud! ¡Mudkip! 💧', 'So I herd u liek Mudkips', '*mueve la aleta*', 'Kip kip~',
-        'Mi aleta es un radar 📡', '¡Me encanta el barro!',
-      ],
-      hungry: ['¿Hay bayas? 🫐', 'Mud... hambre...'],
-      tired: ['Mud... zzz', '*se acurruca*'],
-      sad: ['Kip... 🥺', '¿Jugamos en el agua?'],
-      yum: ['¡Baya Aranja! 🫐', '¡Mudkip feliz! 💧'],
-      hello: ['¡Mudkip! 💧', '¡Kip kip! 👋'],
-      pet: ['¡Mud mud! 💕', '*agita la cola*', '¡Kip! ♥'],
-      hug: ['¡Abrazo mojado! 💧'],
-      watergun: ['¡Pistola Agua! 💦', '¡Mudkiiiip! 💦'],
-    },
-    kurisu: {
-      idle: [
-        'Makise Kurisu, neurocientífica 🧠', '¡No me llames Christina!', '¡Y no hay "-tina"!',
-        'El tiempo no es lineal...', '¿Un Dr Pepper? 🥤', 'Hipótesis: necesito café',
-        'No soy tsundere. ¡Para nada!', 'El Laboratorio de Gadgets del Futuro...',
-      ],
-      hungry: ['¿Queda Dr Pepper? 🥤', 'Mi cerebro necesita glucosa'],
-      yum: ['Dr Pepper, la bebida intelectual 🥤', '¡Ahh! Mucho mejor'],
-      hello: ['Makise Kurisu, mucho gusto', 'Hola. ¡Y no me digas Christina!'],
-      pet: ['¡¿Q-qué haces?! 😳', '...no me desagrada', '¡Hentai! 😤'],
-      hug: ['¡N-no es que me guste! 😳'],
-      lecture: ['Presta atención, esto es ciencia 🧠', 'Según la teoría de cuerdas...', 'Hablemos de líneas de mundo'],
-      lectureEnd: ['¿Entendiste? ...claro que no 😤', 'Fin de la clase', 'Q.E.D. ✨'],
-    },
-    mayuri: {
-      idle: [
-        'Tuturu~ ♪', 'Mayushii está aquí~', '¿Has visto a Upa? 💚', 'Okarin dice cosas raras...',
-        'Estoy cosiendo un cosplay ✂️', '¡Karaage de Jucy\'s! 🍗', 'Las estrellas son bonitas~ ⭐',
-      ],
-      hungry: ['Mayushii tiene hambre~ 🍗', '¿Hay karaage?'],
-      yum: ['¡Karaage! 🍗 Tuturu~', '¡Delicioso~!'],
-      hello: ['Tuturu~ ♪ ¡Soy Mayushii!', '¡Tuturu~!'],
-      pet: ['Ehehe~ 💕', 'Tuturu~ ♥'],
-      hug: ['¡Abrazo de Mayushii! 💙'],
-      tuturu: ['Tuturu~ ♪', '¡Tuturu~! Mayushii está aquí', '¡Mira, es Upa! 💚'],
-    },
-    kotonoha: {
-      idle: [
-        'Katsura Kotonoha... mucho gusto', 'Hoy hice un bento 🍱', 'Me gusta leer en la azotea 📖',
-        '¿Ha visto a Makoto-kun?', 'Soy de la clase 3-4', 'E-este... ¿me hablabas a mí? 😳',
-      ],
-      hungry: ['¿Comemos juntos? 🍱', 'Traje bento para dos...'],
-      yum: ['Me quedó rico el bento 🍱', '¡Itadakimasu!'],
-      hello: ['K-Katsura Kotonoha, mucho gusto 🙇‍♀️', 'Hola... 😳'],
-      pet: ['¡A-ah! 😳', '...gracias 💕', 'M-me da vergüenza...'],
-      hug: ['¡E-esto es muy repentino! 😳'],
-      shy: ['M-Makoto-kun... 😳', 'Q-quería decirte algo...', 'Yo... este... 💕'],
-      shyEnd: ['¡N-no es nada! 🙈', '...olvídalo 😳', '*se esconde detrás del libro* 📖'],
-    },
-    sekai: {
-      idle: [
-        'Saionji Sekai, ¡hola! 👋', '¡Te ayudo con tu crush! 💌', 'Hoy tengo turno en Radish ☕',
-        '¿Viste a Makoto?', '¿Un sándwich? 🥪', 'Nice boat. ⛵',
-      ],
-      hungry: ['¿Hay sándwiches? 🥪', '¡Me muero de hambre!'],
-      yum: ['¡Sándwich perfecto! 🥪', '¡Gracias por la comida!'],
-      hello: ['¡Saionji Sekai, presente! 👋', '¡Hola, hola!'],
-      pet: ['¡Jeje, cosquillas! 💕', '¡Oye! 😆'],
-      hug: ['¡Abrazooo! 💕'],
-      niceboat: ['¡Miren, un barco! ⛵', 'Nice boat.', '¿Y ese barco? ⛵'],
-    },
-    rei: {
-      idle: ['...', 'Ayanami Rei.', '...no sé qué decir', 'Si me muero, hay reemplazo', '¿Esto es estar feliz?', '...ramen sin carne 🍜'],
-      hungry: ['...ramen. Sin carne.', 'Tengo hambre... creo'],
-      yum: ['...está rico 🍜', 'Gracias por la comida.'],
-      hello: ['...hola.', 'Ayanami Rei.'],
-      pet: ['...?', '...esto se siente cálido', '...gracias.'],
-      hug: ['...esto es un abrazo, ¿verdad?'],
-      wake: ['...', 'Ya desperté.'],
-      atfield: ['AT Field, desplegado.', '...barrera.', 'Campo de terror absoluto.'],
-    },
-    asuka: {
-      idle: [
-        '¡Soy Asuka Langley Soryu! 😤', '¡¿Anta baka?! 💢', 'Piloto de la Unidad 02 🔴', '¡Soy la mejor piloto!',
-        'Hmph. 😤', '¿Dónde está el tonto de Shinji?', 'Graduada de universidad a los 13 años, por cierto',
-      ],
-      hungry: ['¡Tengo hambre! ¿Y la comida? 💢', '¡Quiero Wurst! 🌭'],
-      yum: ['Nada mal... 🌭', '¡Lecker! 😋'],
-      hello: ['¡Asuka Langley Soryu, presente! 😤', '¡Hola! Bueno... hola. Hmph.'],
-      pet: ['¡¿Q-qué haces?! 💢', '¡No me toques, baka! 😳', '...b-bueno, solo un poco'],
-      hug: ['¡N-no te acostumbres! 😳'],
-      baka: ['¡¿Anta baka?! 💢', '¡¿Eres tonto o qué?! 💢', '¡Baka, baka, baka! 💢'],
-      // Solo los jueves: el meme "Feliz jueves"
-      jueves: ['¡Feliz jueves! 🎉', '¡FELIZ JUEVES! 😤', 'Hoy es jueves. ¡Feliz jueves! 🎉', 'Que tengas un feliz jueves 😤'],
-    },
-  };
+  // Textos: media/lang/<idioma>.js; se cargan en setLang()
+  let PHRASES, SPECIAL, DIALOGUES, UI;
 
   const isThursday = () => new Date().getDay() === 4;
 
-  // Diálogos: [especie que habla, texto]. En "same" se usa el índice del participante.
-  const DIALOGUES = {
-    'clawd+miku': [
-      [['miku', '¡Clawd! ¿Cantamos juntos? 🎤'], ['clawd', 'Solo sé hacer beep boop'], ['miku', '¡Eso también es música! ♪']],
-      [['clawd', '¿Qué es eso verde?'], ['miku', '¡Un puerro! 🥬'], ['clawd', '...¿se come?']],
-      [['miku', '¿Me ayudas con mi código?'], ['clawd', "You're absolutely right!"], ['miku', '¡Pero si no dije nada! 😂']],
-    ],
-    'clawd+teto': [
-      [['teto', '¿Quieres pan francés? 🥖'], ['clawd', '¡Sí, por favor!'], ['teto', '¡Es mío! Jeje ✌️']],
-      [['clawd', '¿Cuántos años tienes?'], ['teto', '¡31! ✌️'], ['clawd', 'Yo tengo... ¿tokens?']],
-      [['teto', 'Mis taladros giran 🌀'], ['clawd', 'Yo no tengo pinzas...'], ['teto', '¡Eres un cangrejo raro! 😆']],
-    ],
-    'miku+teto': [
-      [['teto', '¡Miku! ¡Dueto! 🎶'], ['miku', '¡Sí! ¿Cuál canción?'], ['teto', '¡Teto Territory!']],
-      [['miku', '¿Puerro? 🥬'], ['teto', '¿Pan? 🥖'], ['miku', '¡Hagamos sopa! 🍲']],
-      [['teto', '¿Quién canta más agudo?'], ['miku', '¡Yo! ♪♪♪'], ['teto', '¡Ya veremos! 🎤']],
-    ],
-    'clawd+goldship': [
-      [['goldship', '¡Clawd! ¿Te unes a mi tripulación? ⚓'], ['clawd', '¿De qué barco?'], ['goldship', '¡De mí! Soy Gold Ship ⛴️']],
-      [['clawd', '¿Te ayudo con algo?'], ['goldship', 'Sí. ¡Sostén esta yakisoba!'], ['clawd', '...¿por qué? 🍜']],
-      [['goldship', 'Los cangrejos son primos de los caballos'], ['clawd', "You're absolutely right!"], ['goldship', '¡Ni yo me lo creí! 😂']],
-    ],
-    'clawd+tachyon': [
-      [['tachyon', 'Clawd... ¿pruebas mi nueva fórmula? 🧪'], ['clawd', '¿Qué hace?'], ['tachyon', 'Kukuku... eso queremos averiguar']],
-      [['clawd', '¿Escribimos tests?'], ['tachyon', '¡Claro! Tests en sujetos vivos'], ['clawd', 'Yo decía unit tests... 😰']],
-      [['tachyon', '¿Eres una IA? Fascinante...'], ['clawd', 'Soy un cangrejo, creo'], ['tachyon', 'Anotado en mis datos 📋']],
-    ],
-    'goldship+miku': [
-      [['goldship', '¡Miku! ¡Cambio puerro por yakisoba!'], ['miku', '¡Trato! 🥬'], ['goldship', '¡Yakisoba con puerro! Nueva receta']],
-      [['miku', '¿Cantamos juntas? 🎤'], ['goldship', '¡Umapyoi Densetsu!'], ['miku', '¡No me sé la coreografía! 😅']],
-    ],
-    'goldship+teto': [
-      [['teto', '¡Tengo 31 años! ✌️'], ['goldship', 'Yo tengo un barco'], ['teto', '...¿y eso qué tiene que ver? 😂']],
-      [['goldship', '¿Esos taladros sirven para excavar?'], ['teto', '¡Son coletas!'], ['goldship', '¡Busquemos un tesoro! ⛏️']],
-    ],
-    'goldship+tachyon': [
-      [['tachyon', 'Golshi, ¿me ayudas con un experimento?'], ['goldship', 'Solo si me das yakisoba'], ['tachyon', 'Kukuku... trato hecho 🧪']],
-      [['goldship', '¡Tachyon! ¡Carrera hasta la pared!'], ['tachyon', 'Prefiero observarte desde aquí'], ['goldship', '¡Cobarde! 😝']],
-      [['goldship', '¿Qué hay en ese frasco?'], ['tachyon', 'Algo que te hará brillar'], ['goldship', '¡Ya brillo bastante! ✨']],
-    ],
-    'miku+tachyon': [
-      [['tachyon', 'Tu voz digital... fascinante 🧪'], ['miku', '¡Gracias! ♪'], ['tachyon', '¿Me dejas analizarla?']],
-      [['miku', '¿Ese té tiene azúcar?'], ['tachyon', 'Diez cucharadas ☕'], ['miku', '¡¿Diez?! 😱']],
-    ],
-    'tachyon+teto': [
-      [['teto', '¿Quieres pan? 🥖'], ['tachyon', 'Solo si puedo analizarlo'], ['teto', '¡No experimentes con mi pan!']],
-      [['tachyon', 'Una quimera... ¡qué sujeto tan interesante!'], ['teto', '¿Sujeto? 😨'], ['tachyon', 'Kukuku...']],
-    ],
-    'defoko+teto': [
-      [['teto', '¡Defoko! ¡Compañera de UTAU! ✌️'], ['defoko', 'あ! ¡Teto!'], ['teto', '¡Las dos venimos de la misma casa!']],
-      [['defoko', 'Yo vine incluida con UTAU'], ['teto', 'Yo empecé como broma de abril'], ['defoko', 'Y mira dónde estás ahora 😄']],
-      [['teto', '¿Cantamos? 🎤'], ['defoko', 'あ~'], ['teto', '¡Eso no es una canción!']],
-    ],
-    'clawd+defoko': [
-      [['clawd', '¿Por qué solo dices "あ"?'], ['defoko', 'Es mi muestra por defecto'], ['clawd', 'Como mi "Hello World" 🦀']],
-      [['defoko', '¿Me ayudas a configurar mi oto.ini?'], ['clawd', '¡Claro! ¿Dónde está?'], ['defoko', '...no sé 😅']],
-    ],
-    'defoko+miku': [
-      [['miku', '¿Tú también eres una voz sintética?'], ['defoko', 'Sí, pero gratis ✌️'], ['miku', '¡Qué generosa! ♪']],
-      [['defoko', 'あ~'], ['miku', '¡La la la~!'], ['defoko', 'Suena mejor juntas 💜']],
-    ],
-    'defoko+goldship': [
-      [['goldship', '¿Solo sabes decir "あ"?'], ['defoko', 'あ'], ['goldship', '¡Genial! ¡Únete a mi tripulación! ⚓']],
-      [['defoko', '¿Por qué tienes orejas de caballo?'], ['goldship', 'Porque soy un barco'], ['defoko', '...あ? 🤔']],
-    ],
-    'defoko+tachyon': [
-      [['tachyon', 'Una voz sintetizada... fascinante 🧪'], ['defoko', '¿Me vas a analizar?'], ['tachyon', 'Solo un poquito. Kukuku...']],
-      [['defoko', '¿Qué hay en ese frasco?'], ['tachyon', 'Algo que mejora la voz'], ['defoko', 'あ... ¿seguro? 😰']],
-    ],
-    'clawd+megumin': [
-      [['megumin', '¡Un cangrejo! ¿Se come? 🤤'], ['clawd', '¡NO! 🦀'], ['megumin', 'Qué lástima...']],
-      [['clawd', '¿Sabes otros hechizos?'], ['megumin', '¡Solo Explosión!'], ['clawd', '...ok']],
-      [['megumin', '¿Me cargarás si me desmayo?'], ['clawd', '¿Por qué te desmayarías?'], ['megumin', 'Ya verás 😏']],
-    ],
-    'megumin+miku': [
-      [['miku', '¿Cantamos? 🎤'], ['megumin', '¡Solo si termina en explosión!'], ['miku', '¡Un final explosivo! 💥']],
-      [['megumin', 'Ese puerro... ¿es un báculo?'], ['miku', '¡Es un puerro! 🥬'], ['megumin', 'Igual lo respeto']],
-    ],
-    'megumin+teto': [
-      [['megumin', 'Tus coletas parecen taladros'], ['teto', '¡Son taladros! 🌀'], ['megumin', 'Respeto 😤']],
-      [['teto', '¡Teto Territory!'], ['megumin', '¡Explosión!'], ['teto', '¡Empate! ✌️']],
-    ],
-    'goldship+megumin': [
-      [['goldship', '¿Explosión? ¡Yo también sé!'], ['megumin', '¿Ah, sí?'], ['goldship', '¡Golshi Kick! 🦵']],
-      [['megumin', '¿Eres un barco o un caballo?'], ['goldship', 'Sí'], ['megumin', '...me caes bien 😤']],
-    ],
-    'megumin+tachyon': [
-      [['tachyon', 'Tu maná... ¿puedo medirlo? 🧪'], ['megumin', '¡Solo si me das una poción!'], ['tachyon', 'Kukuku... trato hecho']],
-      [['megumin', 'Tus pócimas explotan'], ['tachyon', 'A veces'], ['megumin', '¡Eres de las mías! 💥']],
-    ],
-    'defoko+megumin': [
-      [['defoko', 'あ'], ['megumin', '¡EXPLOSIÓN!'], ['defoko', 'あ... 😨']],
-      [['megumin', '¿Solo sabes una palabra?'], ['defoko', 'あ'], ['megumin', 'Yo solo sé un hechizo. Te entiendo']],
-    ],
-    'clawd+mudkip': [
-      [['mudkip', '¡Mudkip!'], ['clawd', '¿Eres un pez?'], ['mudkip', '¡Kip! 😤']],
-      [['clawd', 'So I herd u liek Mudkips'], ['mudkip', '¡¿Quién te dijo?! 💦'], ['clawd', 'Internet, 2006']],
-    ],
-    'megumin+mudkip': [
-      [['megumin', '¡Un renacuajo! ¿Se come? 🤤'], ['mudkip', '¡MUD! 💦'], ['megumin', '...era broma']],
-      [['mudkip', '*apunta su Pistola Agua*'], ['megumin', '¡No apagues mi explosión!'], ['mudkip', 'Kip kip 😏']],
-    ],
-    'miku+mudkip': [
-      [['miku', '¡Qué lindo! ¿Cantas?'], ['mudkip', 'Mud mud~ ♪'], ['miku', '¡Dueto acuático! 💙']],
-    ],
-    'kurisu+mayuri': [
-      [['mayuri', '¡Tuturu~ Kurisu-chan!'], ['kurisu', 'Hola, Mayuri ☺️'], ['mayuri', '¿Quieres karaage? 🍗']],
-      [['kurisu', '¿Has visto a Okabe?'], ['mayuri', 'Dijo algo de "El Psy Kongroo"'], ['kurisu', '...ese idiota 😤']],
-      [['mayuri', 'Kurisu-chan, ¿te hago un cosplay?'], ['kurisu', '¡¿Q-qué?! ¡No!'], ['mayuri', 'Ehehe~ ya lo empecé ✂️']],
-    ],
-    'clawd+kurisu': [
-      [['clawd', '¡Hola, Christina!'], ['kurisu', '¡¿Tú también?! 😤'], ['clawd', "You're absolutely right!"]],
-      [['kurisu', '¿Eres una IA? Interesante...'], ['clawd', '¿Me vas a estudiar?'], ['kurisu', 'Solo un poquito 🧠']],
-    ],
-    'clawd+mayuri': [
-      [['mayuri', '¡Tuturu~! ¿Eres un cangrejo?'], ['clawd', '¡Sí! 🦀'], ['mayuri', '¡Te haré un cosplay! ✂️']],
-      [['clawd', '¿Qué es eso verde?'], ['mayuri', '¡Es Upa! 💚'], ['clawd', '...¿se come?']],
-    ],
-    'kurisu+tachyon': [
-      [['tachyon', 'Una neurocientífica... ¡fascinante! 🧪'], ['kurisu', '¿Qué hay en ese frasco?'], ['tachyon', 'Kukuku... ciencia']],
-      [['kurisu', 'Tus experimentos no tienen método'], ['tachyon', 'Pero sí resultados'], ['kurisu', '...touché 😤']],
-    ],
-    'mayuri+tachyon': [
-      [['tachyon', '¿Probarías mi pócima?'], ['mayuri', '¿Sabe a karaage?'], ['tachyon', '...ahora sí 🧪']],
-    ],
-    'kurisu+megumin': [
-      [['megumin', '¡La magia de explosión es lo mejor!'], ['kurisu', 'La magia no existe'], ['megumin', '¡¿Quieres comprobarlo?! 💥']],
-    ],
-    'mayuri+megumin': [
-      [['mayuri', '¡Qué lindo sombrero! ¿Lo coso?'], ['megumin', '¡Es un sombrero de archimaga!'], ['mayuri', 'Tuturu~ ✂️']],
-    ],
-    'kurisu+miku': [
-      [['miku', '¿Cantamos? 🎤'], ['kurisu', 'No canto en público'], ['miku', '¡Te escuché en la ducha! ♪']],
-    ],
-    'mayuri+miku': [
-      [['mayuri', '¡Tuturu~ Miku!'], ['miku', '¡Tuturu~! ♪'], ['mayuri', '¡Hagamos tu cosplay! ✂️']],
-    ],
-    'kurisu+teto': [
-      [['teto', '¡Tengo 31 años! ✌️'], ['kurisu', 'Eso es científicamente imposible'], ['teto', '¡Soy una quimera! 😆']],
-    ],
-    'mayuri+teto': [
-      [['teto', '¿Quieres pan? 🥖'], ['mayuri', '¡Cambio por karaage! 🍗'], ['teto', '¡Trato! ✌️']],
-    ],
-    'goldship+kurisu': [
-      [['goldship', '¡Christina! ¡Dropkick!'], ['kurisu', '¡No me llames así!'], ['goldship', '¡Entonces dropkick doble! 🦵']],
-    ],
-    'goldship+mayuri': [
-      [['mayuri', '¡Tuturu~!'], ['goldship', '¡Tuturu~! ⚓'], ['mayuri', '¡Eres divertida, Golshi!']],
-    ],
-    'defoko+kurisu': [
-      [['defoko', 'あ'], ['kurisu', '¿Una voz sintética? Interesante'], ['defoko', 'あ... ¿me vas a analizar? 😨']],
-    ],
-    'defoko+mayuri': [
-      [['mayuri', '¡Tuturu~!'], ['defoko', 'あ~'], ['mayuri', '¡Nos entendemos! 💙']],
-    ],
-    'kurisu+mudkip': [
-      [['kurisu', 'Un anfibio con radar en la aleta...'], ['mudkip', '¡Mudkip!'], ['kurisu', 'Fascinante 🧠']],
-    ],
-    'asuka+rei': [
-      [['asuka', '¡Niña modelo! ¿Por qué tan callada?'], ['rei', '...'], ['asuka', '¡¿Anta baka?! 💢']],
-      [['rei', 'Segunda niña.'], ['asuka', '¡Tengo nombre! ¡Asuka!'], ['rei', '...Segunda niña.']],
-      [['asuka', '¿Ramen sin carne? Qué aburrida'], ['rei', 'No me gusta la carne.'], ['asuka', 'Hmph. Más Wurst para mí 🌭']],
-    ],
-    'asuka+clawd': [
-      [['asuka', '¡Tú! ¿Eres una IA?'], ['clawd', "You're absolutely right!"], ['asuka', '¡No me des la razón, baka! 💢']],
-      [['clawd', '¿Te ayudo con algo?'], ['asuka', '¡No necesito ayuda de nadie!'], ['clawd', '...ok 🦀']],
-    ],
-    'clawd+rei': [
-      [['clawd', '¡Hola!'], ['rei', '...hola.'], ['clawd', '...¿jugamos?']],
-      [['rei', '¿Eres feliz siendo un cangrejo?'], ['clawd', '¡Sí! 🦀'], ['rei', '...ya veo.']],
-    ],
-    'asuka+kurisu': [
-      [['asuka', 'Yo me gradué a los 13'], ['kurisu', 'Yo publiqué en Science a los 17'], ['asuka', '...Hmph. 😤']],
-      [['kurisu', 'No soy tsundere'], ['asuka', '¡Yo tampoco!'], ['kurisu', '...claro que no 😏']],
-    ],
-    'kurisu+rei': [
-      [['kurisu', '¿Te puedo hacer unas preguntas? 🧠'], ['rei', '...'], ['kurisu', 'Tomaré eso como un sí']],
-    ],
-    'defoko+rei': [
-      [['defoko', 'あ'], ['rei', '...'], ['defoko', 'あ...']],
-    ],
-    'mayuri+rei': [
-      [['mayuri', '¡Tuturu~!'], ['rei', '...tuturu.'], ['mayuri', '¡Lo dijo! 💙']],
-    ],
-    'asuka+megumin': [
-      [['megumin', '¡Mi nombre es Megumin!'], ['asuka', '¡Y yo soy Asuka Langley Soryu!'], ['megumin', '...nombre largo 😤']],
-    ],
-    'asuka+goldship': [
-      [['goldship', '¿Carrera? ¡Golshi gana!'], ['asuka', '¡Yo nunca pierdo! 😤'], ['goldship', '¡Dropkick para la ganadora! 🦵']],
-    ],
-    'asuka+miku': [
-      [['miku', '¿Cantamos? 🎤'], ['asuka', '¡Solo si soy la principal!'], ['miku', '¡Dueto, entonces! ♪']],
-    ],
-    'kotonoha+sekai': [
-      [['sekai', '¡Kotonoha! ¿Ya le hablaste a Makoto?'], ['kotonoha', 'T-todavía no... 😳'], ['sekai', '¡Yo te ayudo! 💌']],
-      [['kotonoha', 'Saionji-san, ¿comemos juntas? 🍱'], ['sekai', '¡Sí! Traje sándwiches 🥪'], ['kotonoha', 'Qué bien ☺️']],
-      [['sekai', '¿Viste a Makoto?'], ['kotonoha', '¿Y tú?'], ['sekai', '...nice boat. ⛵']],
-    ],
-    'clawd+kotonoha': [
-      [['clawd', '¡Hola!'], ['kotonoha', '¡A-ah! H-hola... 😳'], ['clawd', '¿Te asusté? 🦀']],
-      [['kotonoha', '¿Quieres de mi bento? 🍱'], ['clawd', '¡Sí!'], ['kotonoha', 'Ehehe ☺️']],
-    ],
-    'clawd+sekai': [
-      [['sekai', '¡Un cangrejo! ¿Tienes crush?'], ['clawd', '¿Con quién?'], ['sekai', '¡Yo te ayudo! 💌']],
-      [['clawd', '¿Qué es "nice boat"?'], ['sekai', 'Mejor no preguntes'], ['clawd', '...ok ⛵']],
-    ],
-    'kotonoha+mayuri': [
-      [['mayuri', '¡Tuturu~!'], ['kotonoha', 'H-hola... 😳'], ['mayuri', '¡Te haré un cosplay lindo! ✂️']],
-    ],
-    'mayuri+sekai': [
-      [['sekai', '¿Tú también trabajas de mesera?'], ['mayuri', '¡En el May Queen! Nyan~'], ['sekai', '¡Yo en Radish! ☕']],
-    ],
-    'kotonoha+kurisu': [
-      [['kurisu', 'Lees mucho, ¿verdad?'], ['kotonoha', 'Sí... 📖'], ['kurisu', '¡Por fin alguien sensata!']],
-    ],
-    'kurisu+sekai': [
-      [['sekai', '¿Te ayudo con tu crush?'], ['kurisu', '¡N-no tengo crush! 😳'], ['sekai', 'Ajá... 😏']],
-    ],
-    'kotonoha+miku': [
-      [['miku', '¿Cantamos? 🎤'], ['kotonoha', 'M-me da vergüenza...'], ['miku', '¡Yo canto por las dos! ♪']],
-    ],
-    'miku+sekai': [
-      [['sekai', '¡Me encantan tus canciones!'], ['miku', '¡Gracias! ♪'], ['sekai', '¿Me firmas un puerro? 🥬']],
-    ],
-    'mayuri+mudkip': [
-      [['mayuri', '¡Qué lindo! ¡Se parece a Upa!'], ['mudkip', '¡Mud! 💧'], ['mayuri', 'Tuturu~ 💙']],
-    ],
-    same: [
-      [[0, '¿Viste ese bug?'], [1, 'Sí... da miedo 😨'], [0, '¡Arreglémoslo juntos!']],
-      [[0, '¡Hola, gemelo!'], [1, '¡Hola, gemelo!'], [0, '...']],
-      [[0, '¿Jugamos?'], [1, '¡Sí! ⚽']],
-    ],
-    // Para parejas sin diálogos propios
-    any: [
-      [[0, '¡Hola! ¿Cómo estás?'], [1, '¡Muy bien! ¿Y tú?'], [0, '¡Programando! 💻']],
-      [[0, '¿Jugamos?'], [1, '¡Sí! ⚽']],
-      [[0, '¿Tienes hambre?'], [1, 'Siempre 😋'], [0, '¡Igual yo!']],
-      [[0, '¿Viste ese bug?'], [1, 'Sí... da miedo 😨'], [0, '¡Arreglémoslo juntos!']],
-    ],
-  };
+  // Carga los textos de un idioma; lo que falte se toma del español
+  function setLang(code) {
+    const es = window.CLAWD_LANG.es;
+    const l = window.CLAWD_LANG[code] || es;
+    PHRASES = { ...es.phrases, ...l.phrases };
+    SPECIAL = {};
+    for (const k of new Set([...Object.keys(es.special), ...Object.keys(l.special || {})])) {
+      SPECIAL[k] = { ...es.special[k], ...(l.special || {})[k] };
+    }
+    DIALOGUES = { ...es.dialogues, ...l.dialogues };
+    UI = { ...es.ui, ...l.ui, buttons: { ...es.ui.buttons, ...(l.ui || {}).buttons } };
+    for (const b of document.querySelectorAll('#toolbar button')) b.title = UI.buttons[b.dataset.action] || '';
+  }
 
   const FOODS = {
     cookie: { rows: ['.cccc.', 'ccdccc', 'ccccdc', 'cdcccc', '.cccc.'], colors: { c: '#C98B4B', d: '#5A3A22' } },
@@ -598,6 +196,7 @@
     sandwich: { rows: ['.....bb', '...bbgb', '.bbgrbb', 'bbbbbbb'], colors: { b: '#E8C99A', g: '#6CC35A', r: '#E5534B' } },
     ramen: { rows: ['..nnnnn..', '.nwnynnw.', 'rrrrrrrrr', '.rrrrrrr.', '..rrrrr..'], colors: { n: '#F2D48A', w: '#F4F4F0', y: '#F2D04A', r: '#C8323C' } },
     wurst: { rows: ['..sssss..', '.sSssSss.', 'sssssssss', 'ppppppppp'], colors: { s: '#B8603A', S: '#8A4228', p: '#EDEDED' } },
+    fish: { rows: ['..ffff..f', '.fffffff.', 'fefffffff', '.fffffff.', '..ffff..f'], colors: { f: '#8FB8D8', e: '#1E1E1E' } },
     potion: { rows: ['.cc.', '.gg.', 'bbbb', 'bBbb', 'bbbb', '.bb.'], colors: { b: '#5B8DEF', B: '#A5E4FF', g: '#C9D6E3', c: '#8B5A2B' } },
   };
   const HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'];
@@ -628,7 +227,7 @@
   // ---------------------------------------------------------------- estado global
 
   let W = 0, H = 0, S = 4, groundY = 0;
-  let config = { size: 'medium', background: 'none', showToolbar: true, speechBubbles: true };
+  let config = { size: 'medium', background: 'none', showToolbar: true, speechBubbles: true, language: 'es' };
   let theme = {};
   const pets = [];
   const particles = [];
@@ -674,6 +273,7 @@
 
   function applyConfig(c) {
     config = Object.assign(config, c || {});
+    setLang(config.language);
     S = SIZES[config.size] || 4;
     hud.classList.toggle('hidden', !config.showToolbar);
     resize();
@@ -1301,7 +901,7 @@
         }
         if (!d.boom) {
           d.boom = true;
-          p.say('¡EXPLOSIÓN! 💥', 2.5);
+          p.say(phr(p, 'explosion'), 2.5);
           explosion(d.tx);
         }
         if (p.t < 3.4) {
@@ -1346,7 +946,7 @@
           for (const q of pets) {
             const d = (q.x - p.x) * p.dir;
             if (q === p || d <= 0 || d > 130 || !q.free()) continue;
-            q.say(pick(['¡Me mojaste! 💦', '¡Agua fría! 🥶', '¡Oye! 💦']), 2);
+            q.say(pick(PHRASES.wet), 2);
             q.setState('jump', { small: true });
           }
           p.boost('happy', 8);
@@ -1403,6 +1003,27 @@
       },
     },
 
+    // Neko-Arc gira sobre sí misma riendo
+    nyaspin: {
+      enter: (p) => p.say(phr(p, 'nyaspin'), 2.5),
+      update(p, dt) {
+        p.pose.eyes = 'happy';
+        p.pose.mouth = true;
+        p.pose.armB = p.pose.armF = 'up';
+        p.pose.bob = -Math.abs(Math.sin(p.t * 6)) * 2 * p.u();
+        p.pose.tilt = p.t < 2.5 ? p.t * 12 : 0;
+        if ((p.data.s = (p.data.s || 0) - dt) <= 0) {
+          p.data.s = 0.2;
+          sparkles(p.x, p.top() + p.height() / 2, 2);
+        }
+        if (p.t > 2.8) {
+          p.say(phr(p, 'nyaspinEnd'), 2.5);
+          p.boost('happy', 8);
+          p.setState('idle');
+        }
+      },
+    },
+
     // Rei despliega un AT Field: un octágono naranja que se expande
     atfield: {
       enter(p) {
@@ -1428,7 +1049,7 @@
           p.say(pick(SPECIAL.asuka.jueves), 3);
           // Por encima del globo de diálogo, sin salirse de la ventana
           spawn('text', clamp(p.x, 70, Math.max(70, W - 70)), Math.max(24, p.top() - 42), {
-            text: '¡FELIZ JUEVES!', vy: -6, life: 2.5, size: 16, color: '#FFD65C',
+            text: pick(SPECIAL.asuka.juevesBanner), vy: -6, life: 2.5, size: 16, color: '#FFD65C',
           });
           return;
         }
@@ -1437,7 +1058,7 @@
         if (target) {
           p.dir = Math.sign(target.x - p.x) || p.dir;
           target.dir = -p.dir;
-          target.setState('think', { text: pick(['¿E-eh? 😰', '¿Yo qué hice?', '...']) });
+          target.setState('think', { text: pick(PHRASES.bakaVictim) });
         }
         p.say(phr(p, 'baka'), 2.5);
         spawn('text', p.x + p.dir * p.halfW(), p.top(), { text: '💢', vy: -15, life: 1.5, size: 14 });
@@ -1580,7 +1201,7 @@
 
   const INTERACTIONS = {
     highfive: {
-      start: (c) => c.members[0].say('¡Choca esos cinco! ✋', 2),
+      start: (c) => c.members[0].say(pick(PHRASES.highfive), 2),
       update(c, dt) {
         const [a, b] = c.members;
         if (c.phase === 0) {
@@ -1599,7 +1220,7 @@
         if (k >= 0.5 && !c.clap) {
           c.clap = true;
           sparkles(x, y, 8);
-          spawn('text', x, y - 4, { text: '¡Clap!', vy: -15, life: 1.2, size: 11 });
+          spawn('text', x, y - 4, { text: pick(PHRASES.clap), vy: -15, life: 1.2, size: 11 });
         }
         if (c.pt > 1.4) {
           hearts(x, y, 2);
@@ -1675,7 +1296,7 @@
         c.cool = 1.5;
         c.tags = 0;
         c.dash = 0;
-        c.members[0].say('¡A pillarte! 🏃', 2);
+        c.members[0].say(pick(PHRASES.tagStart), 2);
       },
       update(c, dt) {
         const ch = c.members[c.chaser], ru = c.members[1 - c.chaser];
@@ -1705,7 +1326,7 @@
         moveToward(ch, ch.clampX(ru.x), 66, dt);
         ch.pose.eyes = 'happy';
         if (Math.abs(ch.x - ru.x) < (ch.halfW() + ru.halfW()) * 0.7) {
-          ch.say(pick(['¡Te pillé!', '¡Pillado! 😆']), 1.5);
+          ch.say(pick(PHRASES.tagCaught), 1.5);
           sparkles(ru.x, ru.top(), 5);
           c.chaser = 1 - c.chaser;
           c.cool = 1.2;
@@ -1723,7 +1344,7 @@
     // Miku o Teto se sube al lomo de Clawd y dan un paseo
     ride: {
       max: 22,
-      start: (c) => c.members[1].say(pick(['¡Súbeme, Clawd!', '¡Llévame! 🦀']), 2),
+      start: (c) => c.members[1].say(pick(PHRASES.rideAsk), 2),
       update(c, dt) {
         const [m, r] = c.members;
         const seat = () => m.top() + m.u();
@@ -1749,7 +1370,7 @@
           if (k >= 1) {
             c.next();
             c.tx = m.x < W / 2 ? m.clampX(W - m.halfW() - rand(0, W * 0.2)) : m.clampX(m.halfW() + rand(0, W * 0.2));
-            r.say('¡Wiii! 🎉', 2);
+            r.say(pick(PHRASES.rideWee), 2);
           }
           return;
         }
@@ -1771,7 +1392,7 @@
         r.vx = -m.dir * 70;
         r.vy = -200;
         r.setState('fall');
-        m.say(pick(['¡Uf, pesas!', '¿Otra vuelta?']), 2);
+        m.say(pick(PHRASES.rideEnd), 2);
         m.boost('happy', 8);
         r.boost('happy', 10);
         c.end();
@@ -1808,9 +1429,9 @@
         }
         for (const m of c.fans) dancePose(m, dt);
         if (c.pt > 7) {
-          c.singers.forEach((m) => m.say('¡Gracias! 💖', 2));
+          c.singers.forEach((m) => m.say(pick(PHRASES.concertThanks), 2));
           c.fans.forEach((m) => {
-            m.say(pick(['¡Bravo!', '👏👏', '¡Otra!']), 2);
+            m.say(pick(PHRASES.concertCheer), 2);
             m.boost('happy', 10);
           });
           sparkles(W / 2, groundY - 40, 12);
@@ -1822,7 +1443,7 @@
     // Gold Ship toma carrerilla y le hace un dropkick al otro
     dropkick: {
       max: 15,
-      start: (c) => c.members[0].say(pick(['Jejeje... 😏', '¡Prepárate~!', '¡Ahí voy!']), 2),
+      start: (c) => c.members[0].say(pick(PHRASES.dropkickStart), 2),
       update(c, dt) {
         const [g, v] = c.members;
         if (c.s == null) {
@@ -1857,10 +1478,10 @@
         g.pose.eyes = 'happy';
         v.pose.eyes = 'big';
         if (Math.abs(g.x - v.x) < g.halfW() + v.halfW() * 0.5) {
-          spawn('text', v.x, v.top() - 4, { text: '¡POW!', vy: -20, life: 1, size: 13, color: '#E5534B' });
+          spawn('text', v.x, v.top() - 4, { text: pick(PHRASES.pow), vy: -20, life: 1, size: 13, color: '#E5534B' });
           sparkles(v.x, v.top() + v.height() / 2, 10);
-          g.say(pick(['¡Golshi Kick! 🦵', '¡Strike! 😎']), 2);
-          v.say(pick(['¡¿Eeeh?!', '¡Auch! 💫', '¡¿Por quéee?!']), 2);
+          g.say(pick(PHRASES.dropkickHit), 2);
+          v.say(pick(PHRASES.dropkickVictim), 2);
           g.boost('happy', 10);
           v.vx = -c.s * rand(180, 240);
           v.vy = -rand(200, 250);
@@ -1871,7 +1492,7 @@
           return c.end();
         }
         if (physics(g, dt)) {
-          g.say('¿Fallé? 😅', 2);
+          g.say(pick(PHRASES.dropkickMiss), 2);
           c.end();
         }
       },
@@ -1880,7 +1501,7 @@
     // Tachyon le da a probar una pócima al otro, que se pone a brillar
     experiment: {
       max: 18,
-      start: (c) => c.members[0].say(pick(['Tengo algo para ti~ 🧪', '¿Me ayudas con un experimento?']), 2.5),
+      start: (c) => c.members[0].say(pick(PHRASES.experimentStart), 2.5),
       update(c, dt) {
         const [t, v] = c.members;
         if (c.phase === 0) {
@@ -1897,7 +1518,7 @@
           t.pose.eyes = 'happy';
           v.pose.eyes = 'big';
           if (c.pt > 1.5) {
-            v.say(pick(['¿Es seguro? 😰', '...¿qué es esto?', 'Huele raro...']), 2);
+            v.say(pick(PHRASES.experimentWary), 2);
             c.next();
           }
           return;
@@ -1910,7 +1531,7 @@
           if (c.pt > 1.5) {
             v.glow = 8;
             sparkles(v.x, v.top(), 10);
-            v.say(pick(['¡Estoy brillando! ✨', '¿¡Qué me pasó!?', '¡Me siento rapidísimo!']), 2.5);
+            v.say(pick(PHRASES.experimentGlow), 2.5);
             c.next();
           }
           return;
@@ -1921,7 +1542,7 @@
         v.pose.eyes = 'big';
         if (c.pt > 1 && !c.said) {
           c.said = true;
-          t.say(pick(['¡Fascinante! 🧪', '¡Datos excelentes!', 'Kukuku... ¡éxito!']), 2.5);
+          t.say(pick(PHRASES.experimentSuccess), 2.5);
         }
         if (c.pt > 3.5) {
           t.boost('happy', 10);
@@ -1939,7 +1560,7 @@
     if (free.length < 2) {
       if (force) {
         const p = pets.find((q) => q.state !== 'drag');
-        if (p) p.say(pets.length < 2 ? 'Invita a un amigo con ➕' : 'Están ocupados...', 2.5);
+        if (p) p.say(pick(pets.length < 2 ? PHRASES.needFriend : PHRASES.busy), 2.5);
       }
       return;
     }
@@ -2022,6 +1643,115 @@
       px(eyes[1] + 1, 4, 1, 1, BLUSH);
     }
     if (po.mouth) px(6 + po.look, 5, 2, 1, eye);
+  }
+
+  // Neko-Arc: cabeza enorme con orejas de gato y boca "ω", cuerpo pequeño; sprite de 16x19 unidades
+  function drawNekoArc(p) {
+    const L = p.sp.look;
+    const po = p.pose;
+    const s = p.u();
+    const ox = Math.round(p.x - 8 * s);
+    const oy = Math.round(p.y - 19 * s + po.bob);
+    const flip = p.dir < 0;
+    const px = (x, y, w, h, c) => {
+      ctx.fillStyle = c;
+      const fx = flip ? 16 - x - w : x;
+      ctx.fillRect(ox + fx * s, oy + y * s, w * s, h * s);
+    };
+    // pb: el cuerpo va una fila más abajo, para dejar espacio a la boca bajo los ojos
+    const pb = (x, y, w, h, c) => px(x, y + 1, w, h, c);
+
+    // Cola larga y fina que se curva hacia arriba, detrás de todo
+    const ty = Math.floor(p.anim * 2) % 2;
+    pb(4, 14, 1, 1, L.hairDark);
+    pb(3, 15, 1, 1, L.hairDark);
+    pb(2, 12 + ty, 1, 3 - ty, L.hairDark);
+    pb(3, 11 + ty, 1, 1, L.hairDark);
+
+    // Piernas con medias negras
+    if (po.legs !== 'sit') {
+      [6, 9].forEach((lx, i) => {
+        const lift = (po.legs === 1 && i === 0) || (po.legs === 2 && i === 1) ? 1 : 0;
+        pb(lx, 16, 1, 1 - lift, L.leg);
+        pb(lx - (i ? 0 : 1), 17 - lift, 2, 1, L.leg);
+      });
+    }
+
+    // Suéter blanco de cuello alto y falda morada
+    pb(6, 9, 4, 1, L.sweater);
+    pb(5, 10, 6, 4, L.sweater);
+    pb(5, 13, 6, 1, L.sweaterShade);
+    pb(5, 14, 6, 2, L.skirt);
+
+    const arm = (front, pose) => {
+      const X = (x) => (front ? 15 - x : x);
+      if (pose === 'up') {
+        pb(X(4), 8, 1, 3, L.sweater);
+        pb(X(4), 7, 1, 1, L.skin);
+      } else if (pose === 'low') {
+        pb(X(4), 10, 1, 4, L.sweater);
+        pb(X(4), 14, 1, 1, L.skin);
+      } else {
+        // Mano en la cadera
+        pb(X(4), 10, 1, 2, L.sweater);
+        pb(X(3), 12, 1, 1, L.sweater);
+        pb(X(4), 13, 1, 1, L.skin);
+      }
+    };
+    arm(false, po.armB);
+
+    // Orejas puntiagudas, inclinadas hacia afuera
+    for (const side of [-1, 1]) {
+      const X = (x, w) => (side < 0 ? x : 16 - x - w);
+      px(X(1, 1), 0, 1, 1, L.hair);
+      px(X(1, 2), 1, 2, 1, L.hair);
+      px(X(1, 3), 2, 3, 1, L.hair);
+      px(X(2, 1), 1, 1, 2, L.earIn);
+    }
+    // Cabeza redonda; el pelo cae por los lados de la cara
+    px(2, 3, 12, 1, L.hair);
+    px(1, 4, 14, 6, L.hair);
+    px(1, 8, 1, 2, L.hairDark);
+    px(14, 8, 1, 2, L.hairDark);
+    // Cara pálida, con flequillo en punta
+    px(3, 5, 10, 5, L.skin);
+    px(4, 10, 8, 1, L.skin);
+    px(3, 5, 1, 1, L.hair);
+    px(7, 5, 2, 1, L.hair);
+    px(12, 5, 1, 1, L.hair);
+
+    // Ojos: óvalos negros con brillo; contenta, ">  <"
+    const lk = po.look ? 1 : 0;
+    for (const ex of [4, 10]) {
+      if (po.eyes === 'closed') {
+        px(ex, 7, 2, 1, EYE);
+      } else if (po.eyes === 'happy') {
+        const o = ex === 4 ? 0 : 1;
+        px(ex + o, 6, 1, 1, EYE);
+        px(ex + 1 - o, 7, 1, 1, EYE);
+        px(ex + o, 8, 1, 1, EYE);
+      } else {
+        px(ex, 6, 2, 3, EYE);
+        px(ex + lk, 6, 1, 1, '#FFFFFF');
+      }
+    }
+    if (po.blush) {
+      px(3, 9, 1, 1, BLUSH);
+      px(12, 9, 1, 1, BLUSH);
+    }
+    // Boca de gato "ω"; abierta, riendo
+    if (po.mouth) {
+      px(6, 9, 4, 1, '#B04050');
+      px(7, 10, 2, 1, '#B04050');
+    } else {
+      px(5, 9, 1, 1, EYE);
+      px(7, 9, 2, 1, EYE);
+      px(10, 9, 1, 1, EYE);
+      px(6, 10, 1, 1, EYE);
+      px(9, 10, 1, 1, EYE);
+    }
+
+    arm(true, po.armF);
   }
 
   // Mudkip de perfil mirando a la derecha: sprite de 16x12 unidades
@@ -2746,12 +2476,12 @@
     if (!p) { statsEl.innerHTML = ''; return; }
     const bar = (icon, v, cls, label) =>
       `<span class="stat" title="${label}: ${Math.round(v)}%">${icon}<span class="bar ${cls}${v < 25 ? ' low' : ''}"><div style="width:${v.toFixed(0)}%"></div></span></span>`;
-    const foodIcon = { cookie: '🍪', leek: '🥬', bread: '🥖', yakisoba: '🍜', carrot: '🥕', onigiri: '🍙', potion: '🧪', berry: '🫐', drpepper: '🥤', karaage: '🍗', bento: '🍱', sandwich: '🥪', ramen: '🍜', wurst: '🌭' }[p.sp.food];
+    const foodIcon = { cookie: '🍪', leek: '🥬', bread: '🥖', yakisoba: '🍜', carrot: '🥕', onigiri: '🍙', potion: '🧪', berry: '🫐', drpepper: '🥤', karaage: '🍗', bento: '🍱', sandwich: '🥪', ramen: '🍜', wurst: '🌭', fish: '🐟' }[p.sp.food];
     statsEl.innerHTML =
       `<span class="name" title="${esc(p.name)}">${esc(p.name)}</span>` +
-      bar(foodIcon, p.hunger, 'hunger', 'Comida') +
-      bar('⚡', p.energy, 'energy', 'Energía') +
-      bar('❤️', p.happy, 'happy', 'Felicidad');
+      bar(foodIcon, p.hunger, 'hunger', UI.hunger) +
+      bar('⚡', p.energy, 'energy', UI.energy) +
+      bar('❤️', p.happy, 'happy', UI.happy);
   }
 
   function save() {
@@ -2920,7 +2650,7 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = textColor();
       ctx.globalAlpha = 0.7;
-      ctx.fillText('Invoca una mascota con ➕', W / 2, H / 2);
+      ctx.fillText(UI.empty, W / 2, H / 2);
       ctx.globalAlpha = 1;
     }
     ctx.restore();
@@ -2928,6 +2658,7 @@
     requestAnimationFrame(frame);
   }
 
+  setLang(config.language);
   readTheme();
   new ResizeObserver(resize).observe(canvas);
   resize();
