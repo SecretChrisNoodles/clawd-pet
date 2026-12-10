@@ -144,13 +144,14 @@
         leg: '#D6303B', boot: '#D6303B', tight: true, clips: '#D6303B', clipsTop: true,
       },
     },
-    // Melty Blood: gata cabezona con boca "ω"; su solo es girar como loca
+    // Melty Blood: gata con orejas y cola (cat); su solo es girar como loca
     nekoarc: {
-      w: 16, h: 19, legs: 2, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawNekoArc, name: 'Neko-Arc',
-      food: 'fish', solo: 'nyaspin',
+      w: 18, h: 20, crown: 1, legs: 5, unit: () => Math.max(2, Math.round(S * 0.75)), draw: drawChibi, name: 'Neko-Arc',
+      food: 'fish', tails: 'bob', cat: true, solo: 'nyaspin',
       look: {
-        hair: '#F5C38A', hairDark: '#D9A066', earIn: '#F2A8B8', skin: '#FFF4EC', sweater: '#F7F7FA',
-        sweaterShade: '#DCDCE4', skirt: '#6A2D5E', leg: '#1E1E1E',
+        hair: '#FFC93B', hairDark: '#D57B00', eye: '#CC0000', skin: '#FFE5CB', shirt: '#F4F8FF', tie: '#CFE2F3',
+        sleeve: '#CFE2F3', cuff: '#4A86E8', skirt: '#A3386D', trim: '#C27BA0', leg: '#22144F', boot: '#22144F',
+        earIn: '#EA9999',
       },
     },
     sekai: {
@@ -1645,115 +1646,6 @@
     if (po.mouth) px(6 + po.look, 5, 2, 1, eye);
   }
 
-  // Neko-Arc: cabeza enorme con orejas de gato y boca "ω", cuerpo pequeño; sprite de 16x19 unidades
-  function drawNekoArc(p) {
-    const L = p.sp.look;
-    const po = p.pose;
-    const s = p.u();
-    const ox = Math.round(p.x - 8 * s);
-    const oy = Math.round(p.y - 19 * s + po.bob);
-    const flip = p.dir < 0;
-    const px = (x, y, w, h, c) => {
-      ctx.fillStyle = c;
-      const fx = flip ? 16 - x - w : x;
-      ctx.fillRect(ox + fx * s, oy + y * s, w * s, h * s);
-    };
-    // pb: el cuerpo va una fila más abajo, para dejar espacio a la boca bajo los ojos
-    const pb = (x, y, w, h, c) => px(x, y + 1, w, h, c);
-
-    // Cola larga y fina que se curva hacia arriba, detrás de todo
-    const ty = Math.floor(p.anim * 2) % 2;
-    pb(4, 14, 1, 1, L.hairDark);
-    pb(3, 15, 1, 1, L.hairDark);
-    pb(2, 12 + ty, 1, 3 - ty, L.hairDark);
-    pb(3, 11 + ty, 1, 1, L.hairDark);
-
-    // Piernas con medias negras
-    if (po.legs !== 'sit') {
-      [6, 9].forEach((lx, i) => {
-        const lift = (po.legs === 1 && i === 0) || (po.legs === 2 && i === 1) ? 1 : 0;
-        pb(lx, 16, 1, 1 - lift, L.leg);
-        pb(lx - (i ? 0 : 1), 17 - lift, 2, 1, L.leg);
-      });
-    }
-
-    // Suéter blanco de cuello alto y falda morada
-    pb(6, 9, 4, 1, L.sweater);
-    pb(5, 10, 6, 4, L.sweater);
-    pb(5, 13, 6, 1, L.sweaterShade);
-    pb(5, 14, 6, 2, L.skirt);
-
-    const arm = (front, pose) => {
-      const X = (x) => (front ? 15 - x : x);
-      if (pose === 'up') {
-        pb(X(4), 8, 1, 3, L.sweater);
-        pb(X(4), 7, 1, 1, L.skin);
-      } else if (pose === 'low') {
-        pb(X(4), 10, 1, 4, L.sweater);
-        pb(X(4), 14, 1, 1, L.skin);
-      } else {
-        // Mano en la cadera
-        pb(X(4), 10, 1, 2, L.sweater);
-        pb(X(3), 12, 1, 1, L.sweater);
-        pb(X(4), 13, 1, 1, L.skin);
-      }
-    };
-    arm(false, po.armB);
-
-    // Orejas puntiagudas, inclinadas hacia afuera
-    for (const side of [-1, 1]) {
-      const X = (x, w) => (side < 0 ? x : 16 - x - w);
-      px(X(1, 1), 0, 1, 1, L.hair);
-      px(X(1, 2), 1, 2, 1, L.hair);
-      px(X(1, 3), 2, 3, 1, L.hair);
-      px(X(2, 1), 1, 1, 2, L.earIn);
-    }
-    // Cabeza redonda; el pelo cae por los lados de la cara
-    px(2, 3, 12, 1, L.hair);
-    px(1, 4, 14, 6, L.hair);
-    px(1, 8, 1, 2, L.hairDark);
-    px(14, 8, 1, 2, L.hairDark);
-    // Cara pálida, con flequillo en punta
-    px(3, 5, 10, 5, L.skin);
-    px(4, 10, 8, 1, L.skin);
-    px(3, 5, 1, 1, L.hair);
-    px(7, 5, 2, 1, L.hair);
-    px(12, 5, 1, 1, L.hair);
-
-    // Ojos: óvalos negros con brillo; contenta, ">  <"
-    const lk = po.look ? 1 : 0;
-    for (const ex of [4, 10]) {
-      if (po.eyes === 'closed') {
-        px(ex, 7, 2, 1, EYE);
-      } else if (po.eyes === 'happy') {
-        const o = ex === 4 ? 0 : 1;
-        px(ex + o, 6, 1, 1, EYE);
-        px(ex + 1 - o, 7, 1, 1, EYE);
-        px(ex + o, 8, 1, 1, EYE);
-      } else {
-        px(ex, 6, 2, 3, EYE);
-        px(ex + lk, 6, 1, 1, '#FFFFFF');
-      }
-    }
-    if (po.blush) {
-      px(3, 9, 1, 1, BLUSH);
-      px(12, 9, 1, 1, BLUSH);
-    }
-    // Boca de gato "ω"; abierta, riendo
-    if (po.mouth) {
-      px(6, 9, 4, 1, '#B04050');
-      px(7, 10, 2, 1, '#B04050');
-    } else {
-      px(5, 9, 1, 1, EYE);
-      px(7, 9, 2, 1, EYE);
-      px(10, 9, 1, 1, EYE);
-      px(6, 10, 1, 1, EYE);
-      px(9, 10, 1, 1, EYE);
-    }
-
-    arm(true, po.armF);
-  }
-
   // Mudkip de perfil mirando a la derecha: sprite de 16x12 unidades
   function drawMudkip(p) {
     const L = p.sp.look;
@@ -1863,6 +1755,14 @@
       px(1 - sway, 14, 2, 2, L.hair);
     }
 
+    // Cola de gato, fina y curvada hacia arriba (Neko-Arc)
+    if (sp.cat) {
+      px(4, 13, 1, 1, L.hair);
+      px(3, 14, 1, 1, L.hair);
+      px(2, 11 + sway, 1, 3 - sway, L.hair);
+      px(3, 10 + sway, 1, 1, L.hairDark);
+    }
+
     // Pelo de los lados
     for (const side of [-1, 1]) {
       const X = mirror(side);
@@ -1954,6 +1854,16 @@
         const X = mirror(side);
         px(X(4, 1), -1, 1, 1, L.hair);
         px(X(4, 2), 0, 2, 2, L.hair);
+        px(X(5, 1), 0, 1, 1, L.earIn);
+      }
+    }
+    // Orejas de gato puntiagudas, inclinadas hacia afuera (Neko-Arc)
+    if (sp.cat) {
+      for (const side of [-1, 1]) {
+        const X = mirror(side);
+        px(X(4, 1), -1, 1, 1, L.hair);
+        px(X(4, 2), 0, 2, 1, L.hair);
+        px(X(4, 1), 1, 1, 1, L.hair);
         px(X(5, 1), 0, 1, 1, L.earIn);
       }
     }
